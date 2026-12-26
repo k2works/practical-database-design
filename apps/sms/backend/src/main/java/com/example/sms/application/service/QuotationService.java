@@ -244,9 +244,10 @@ public class QuotationService implements QuotationUseCase {
 
     private String generateQuotationNumber() {
         String datePrefix = LocalDate.now().format(QUOTATION_NUMBER_FORMAT);
-        List<Quotation> todayQuotations = quotationRepository.findByQuotationDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayQuotations.size() + 1;
-        return String.format("QT-%s-%04d", datePrefix, sequence);
+        String prefix = "QT-" + datePrefix + "-";
+        int nextSequence = quotationRepository.findMaxQuotationNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 }

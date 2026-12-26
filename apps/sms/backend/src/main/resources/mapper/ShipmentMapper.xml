@@ -257,4 +257,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "出荷データ"
     </delete>
+
+    <select id="findMaxShipmentNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("出荷番号") FROM "出荷データ"
+        WHERE "出荷番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

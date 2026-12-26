@@ -125,4 +125,9 @@ public class StocktakingRepositoryImpl implements StocktakingRepository {
         stocktakingMapper.deleteAllDetails();
         stocktakingMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxStocktakingNumberByPrefix(String prefix) {
+        return stocktakingMapper.findMaxStocktakingNumberByPrefix(prefix);
+    }
 }

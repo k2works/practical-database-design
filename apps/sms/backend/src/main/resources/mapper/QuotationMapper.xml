@@ -233,4 +233,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "見積データ"
     </delete>
+
+    <select id="findMaxQuotationNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("見積番号") FROM "見積データ"
+        WHERE "見積番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

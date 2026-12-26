@@ -320,4 +320,62 @@ class MonthlyAccountBalanceRepositoryTest extends BaseIntegrationTest {
                     .hasMessageContaining("他のユーザーによって更新されています");
         }
     }
+
+    @Nested
+    @DisplayName("月次残高の加算")
+    class UpsertTests {
+
+        @Test
+        @DisplayName("残高が無ければ月初残高 0 で登録する")
+        void insertsWhenAbsent() {
+            monthlyBalanceRepository.upsert(movement("50000", "20000"));
+
+            var found = findCashBalance();
+            assertThat(found.getOpeningBalance()).isEqualByComparingTo("0");
+            assertThat(found.getDebitAmount()).isEqualByComparingTo("50000");
+            assertThat(found.getCreditAmount()).isEqualByComparingTo("20000");
+            assertThat(found.getClosingBalance()).isEqualByComparingTo("30000");
+        }
+
+        @Test
+        @DisplayName("残高があれば月初残高を保ったまま加算する")
+        void addsWhenPresent() {
+            monthlyBalanceRepository.save(createTestBalance(4, "11110"));
+
+            monthlyBalanceRepository.upsert(movement("1000", "300"));
+
+            var found = findCashBalance();
+            assertThat(found.getOpeningBalance()).isEqualByComparingTo("100000");
+            assertThat(found.getDebitAmount()).isEqualByComparingTo("51000");
+            assertThat(found.getCreditAmount()).isEqualByComparingTo("20300");
+            assertThat(found.getClosingBalance()).isEqualByComparingTo("130700");
+            assertThat(found.getVersion()).isEqualTo(2);
+        }
+
+        private MonthlyAccountBalance movement(String debitAmount, String creditAmount) {
+            return MonthlyAccountBalance.builder()
+                    .fiscalYear(2024)
+                    .month(4)
+                    .accountCode("11110")
+                    .subAccountCode("")
+                    .departmentCode("00000")
+                    .projectCode("")
+                    .closingJournalFlag(false)
+                    .debitAmount(new BigDecimal(debitAmount))
+                    .creditAmount(new BigDecimal(creditAmount))
+                    .build();
+        }
+
+        private MonthlyAccountBalance findCashBalance() {
+            return monthlyBalanceRepository.findByKey(MonthlyAccountBalance.CompositeKey.builder()
+                    .fiscalYear(2024)
+                    .month(4)
+                    .accountCode("11110")
+                    .subAccountCode("")
+                    .departmentCode("00000")
+                    .projectCode("")
+                    .closingJournalFlag(false)
+                    .build()).orElseThrow();
+        }
+    }
 }

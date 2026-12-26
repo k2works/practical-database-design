@@ -74,10 +74,11 @@ public class ReceivingService implements ReceivingUseCase {
 
     private String generateReceivingNumber() {
         String datePrefix = LocalDate.now().format(RECEIVING_NUMBER_FORMAT);
-        List<Receiving> todayReceivings = receivingRepository.findByReceivingDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayReceivings.size() + 1;
-        return String.format("RCV-%s-%04d", datePrefix, sequence);
+        String prefix = "RCV-" + datePrefix + "-";
+        int nextSequence = receivingRepository.findMaxReceivingNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 
     @Override

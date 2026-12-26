@@ -65,10 +65,11 @@ public class PurchaseService implements PurchaseUseCase {
 
     private String generatePurchaseNumber() {
         String datePrefix = LocalDate.now().format(PURCHASE_NUMBER_FORMAT);
-        List<Purchase> todayPurchases = purchaseRepository.findByPurchaseDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayPurchases.size() + 1;
-        return String.format("PUR-%s-%04d", datePrefix, sequence);
+        String prefix = "PUR-" + datePrefix + "-";
+        int nextSequence = purchaseRepository.findMaxPurchaseNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 
     @Override

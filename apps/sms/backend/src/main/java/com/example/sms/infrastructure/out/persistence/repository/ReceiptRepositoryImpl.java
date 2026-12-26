@@ -124,4 +124,9 @@ public class ReceiptRepositoryImpl implements ReceiptRepository {
         receiptMapper.deleteAllApplications();
         receiptMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxReceiptNumberByPrefix(String prefix) {
+        return receiptMapper.findMaxReceiptNumberByPrefix(prefix);
+    }
 }

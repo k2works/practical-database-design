@@ -395,4 +395,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "発注データ"
     </delete>
+
+    <select id="findMaxPurchaseOrderNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("発注番号") FROM "発注データ"
+        WHERE "発注番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

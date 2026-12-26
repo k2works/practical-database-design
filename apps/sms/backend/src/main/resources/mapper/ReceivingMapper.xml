@@ -395,4 +395,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "入荷データ"
     </delete>
+
+    <select id="findMaxReceivingNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("入荷番号") FROM "入荷データ"
+        WHERE "入荷番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

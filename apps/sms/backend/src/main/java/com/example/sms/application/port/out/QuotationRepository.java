@@ -36,4 +36,12 @@ public interface QuotationRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる見積番号の最大値を取得.
+     *
+     * @param prefix 見積番号プレフィックス（例: QT-20260110-）
+     * @return 最大見積番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxQuotationNumberByPrefix(String prefix);
 }

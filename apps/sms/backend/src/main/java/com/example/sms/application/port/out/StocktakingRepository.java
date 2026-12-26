@@ -36,4 +36,12 @@ public interface StocktakingRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる棚卸番号の最大値を取得.
+     *
+     * @param prefix 棚卸番号プレフィックス（例: STK-20260110-）
+     * @return 最大棚卸番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxStocktakingNumberByPrefix(String prefix);
 }

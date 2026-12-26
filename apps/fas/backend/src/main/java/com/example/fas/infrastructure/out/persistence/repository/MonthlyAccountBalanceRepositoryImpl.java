@@ -29,6 +29,12 @@ public class MonthlyAccountBalanceRepositoryImpl implements MonthlyAccountBalanc
     }
 
     @Override
+    @Transactional
+    public void upsert(MonthlyAccountBalance balance) {
+        mapper.upsert(balance);
+    }
+
+    @Override
     public Optional<MonthlyAccountBalance> findByKey(MonthlyAccountBalance.CompositeKey key) {
         return Optional.ofNullable(mapper.findByKey(
                 key.getFiscalYear(),

@@ -68,4 +68,6 @@ public interface PurchaseOrderMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxPurchaseOrderNumberByPrefix(@Param("prefix") String prefix);
 }

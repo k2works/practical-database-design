@@ -60,4 +60,6 @@ public interface SalesMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxSalesNumberByPrefix(@Param("prefix") String prefix);
 }

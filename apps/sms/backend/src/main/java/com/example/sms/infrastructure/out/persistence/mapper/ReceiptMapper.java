@@ -76,4 +76,6 @@ public interface ReceiptMapper {
     void deleteAllApplications();
 
     void deleteAll();
+
+    Optional<String> findMaxReceiptNumberByPrefix(@Param("prefix") String prefix);
 }

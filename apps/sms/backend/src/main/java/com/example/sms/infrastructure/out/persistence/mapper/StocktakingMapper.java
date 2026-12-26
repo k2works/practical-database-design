@@ -61,4 +61,6 @@ public interface StocktakingMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxStocktakingNumberByPrefix(@Param("prefix") String prefix);
 }

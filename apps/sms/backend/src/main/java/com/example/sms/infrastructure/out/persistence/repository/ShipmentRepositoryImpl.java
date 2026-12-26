@@ -97,4 +97,9 @@ public class ShipmentRepositoryImpl implements ShipmentRepository {
     public void deleteAll() {
         shipmentMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxShipmentNumberByPrefix(String prefix) {
+        return shipmentMapper.findMaxShipmentNumberByPrefix(prefix);
+    }
 }

@@ -38,4 +38,12 @@ public interface SalesRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる売上番号の最大値を取得.
+     *
+     * @param prefix 売上番号プレフィックス（例: SLS-20260110-）
+     * @return 最大売上番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxSalesNumberByPrefix(String prefix);
 }

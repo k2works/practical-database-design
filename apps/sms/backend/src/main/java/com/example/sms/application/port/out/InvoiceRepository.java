@@ -42,4 +42,12 @@ public interface InvoiceRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる請求番号の最大値を取得.
+     *
+     * @param prefix 請求番号プレフィックス（例: INV-20260110-）
+     * @return 最大請求番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxInvoiceNumberByPrefix(String prefix);
 }

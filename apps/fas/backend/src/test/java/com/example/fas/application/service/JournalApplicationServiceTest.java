@@ -41,6 +41,9 @@ class JournalApplicationServiceTest {
     @Mock
     private JournalRepository journalRepository;
 
+    @Mock
+    private JournalBalanceUpdater journalBalanceUpdater;
+
     @InjectMocks
     private JournalApplicationService journalApplicationService;
 
@@ -207,7 +210,7 @@ class JournalApplicationServiceTest {
         @DisplayName("仕訳を削除できる")
         void canDeleteJournal() {
             // Given
-            when(journalRepository.findByVoucherNumber("J00001"))
+            when(journalRepository.findWithDetails("J00001"))
                     .thenReturn(Optional.of(testJournal));
 
             // When
@@ -221,7 +224,7 @@ class JournalApplicationServiceTest {
         @DisplayName("存在しない仕訳の削除は例外をスローする")
         void throwsExceptionForNonExistentJournal() {
             // Given
-            when(journalRepository.findByVoucherNumber("XXXXX"))
+            when(journalRepository.findWithDetails("XXXXX"))
                     .thenReturn(Optional.empty());
 
             // When & Then

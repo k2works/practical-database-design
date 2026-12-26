@@ -68,4 +68,6 @@ public interface ReceivingMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxReceivingNumberByPrefix(@Param("prefix") String prefix);
 }

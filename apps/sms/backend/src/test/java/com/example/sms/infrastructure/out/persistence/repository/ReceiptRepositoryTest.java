@@ -336,6 +336,23 @@ class ReceiptRepositoryTest extends BaseIntegrationTest {
         }
     }
 
+    @Nested
+    @DisplayName("入金番号の最大値")
+    class MaxNumber {
+
+        @Test
+        @DisplayName("日付に関係なくプレフィックスが一致する番号の最大値を取得できる")
+        void canFindMaxNumberByPrefix() {
+            receiptRepository.save(createReceipt("RCP-20250110-0001", LocalDate.of(2025, 1, 17)));
+            receiptRepository.save(createReceipt("RCP-20250110-0003", LocalDate.of(2025, 1, 24)));
+            receiptRepository.save(createReceipt("RCP-20250111-0005", LocalDate.of(2025, 1, 10)));
+
+            assertThat(receiptRepository.findMaxReceiptNumberByPrefix("RCP-20250110-"))
+                    .contains("RCP-20250110-0003");
+            assertThat(receiptRepository.findMaxReceiptNumberByPrefix("RCP-20250112-")).isEmpty();
+        }
+    }
+
     private Receipt createReceipt(String receiptNumber, LocalDate receiptDate) {
         return Receipt.builder()
                 .receiptNumber(receiptNumber)

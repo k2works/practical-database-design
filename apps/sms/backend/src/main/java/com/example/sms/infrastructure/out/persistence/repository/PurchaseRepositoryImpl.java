@@ -116,4 +116,9 @@ public class PurchaseRepositoryImpl implements PurchaseRepository {
     public void deleteAll() {
         purchaseMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxPurchaseNumberByPrefix(String prefix) {
+        return purchaseMapper.findMaxPurchaseNumberByPrefix(prefix);
+    }
 }

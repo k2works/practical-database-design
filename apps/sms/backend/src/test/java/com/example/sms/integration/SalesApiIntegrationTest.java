@@ -289,6 +289,23 @@ class SalesApiIntegrationTest extends IntegrationTestBase {
         }
     }
 
+    @Nested
+    @DisplayName("売上番号の採番")
+    class SalesNumbering {
+
+        @Test
+        @DisplayName("売上日が今日でない売上を続けて登録しても番号が重ならない")
+        void shouldAssignUniqueNumbersForSalesNotDatedToday() {
+            // When: 売上日が 1 週間ずつ違う売上を続けて登録
+            SalesResponse first = createSalesViaApi(LocalDate.now().plusWeeks(1));
+            SalesResponse second = createSalesViaApi(LocalDate.now().plusWeeks(2));
+
+            // Then: 連続した別の番号が付く
+            assertThat(first.salesNumber()).endsWith("-0001");
+            assertThat(second.salesNumber()).endsWith("-0002");
+        }
+    }
+
     /**
      * 受注を作成.
      */
@@ -407,6 +424,12 @@ class SalesApiIntegrationTest extends IntegrationTestBase {
     private CreateSalesRequest createSalesRequest(
             OrderResponse order, ShipmentResponse shipment,
             OrderDetailResponse... orderDetails) {
+        return createSalesRequest(LocalDate.now(), order, shipment, orderDetails);
+    }
+
+    private CreateSalesRequest createSalesRequest(
+            LocalDate salesDate, OrderResponse order, ShipmentResponse shipment,
+            OrderDetailResponse... orderDetails) {
         List<CreateSalesDetailRequest> details = new ArrayList<>();
         for (OrderDetailResponse detail : orderDetails) {
             details.add(new CreateSalesDetailRequest(
@@ -422,7 +445,7 @@ class SalesApiIntegrationTest extends IntegrationTestBase {
         }
 
         return new CreateSalesRequest(
-            LocalDate.now(),
+            salesDate,
             order.id(),
             shipment.id(),
             "CUS-INT-001",
@@ -437,11 +460,15 @@ class SalesApiIntegrationTest extends IntegrationTestBase {
      * API 経由で売上を作成.
      */
     private SalesResponse createSalesViaApi() {
+        return createSalesViaApi(LocalDate.now());
+    }
+
+    private SalesResponse createSalesViaApi(LocalDate salesDate) {
         OrderResponse order = createOrder();
         OrderDetailResponse[] orderDetails = getOrderDetails(order);
         ShipmentResponse shipment = createAndConfirmShipment(order, orderDetails);
         CreateSalesRequest salesRequest = createSalesRequest(
-            order, shipment, orderDetails);
+            salesDate, order, shipment, orderDetails);
         return getRestClient()
             .post()
             .uri(API_PATH)

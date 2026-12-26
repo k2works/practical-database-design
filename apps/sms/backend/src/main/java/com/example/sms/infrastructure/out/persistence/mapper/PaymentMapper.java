@@ -58,4 +58,6 @@ public interface PaymentMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxPaymentNumberByPrefix(@Param("prefix") String prefix);
 }

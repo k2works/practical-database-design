@@ -40,4 +40,12 @@ public interface PurchaseOrderRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる発注番号の最大値を取得.
+     *
+     * @param prefix 発注番号プレフィックス（例: PO-20260110-）
+     * @return 最大発注番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxPurchaseOrderNumberByPrefix(String prefix);
 }

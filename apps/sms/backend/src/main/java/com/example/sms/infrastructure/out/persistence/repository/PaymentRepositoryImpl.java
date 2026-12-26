@@ -125,4 +125,9 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         paymentMapper.deleteAllDetails();
         paymentMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxPaymentNumberByPrefix(String prefix) {
+        return paymentMapper.findMaxPaymentNumberByPrefix(prefix);
+    }
 }

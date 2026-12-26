@@ -44,4 +44,12 @@ public interface ReceiptRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる入金番号の最大値を取得.
+     *
+     * @param prefix 入金番号プレフィックス（例: RCP-20260110-）
+     * @return 最大入金番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxReceiptNumberByPrefix(String prefix);
 }
