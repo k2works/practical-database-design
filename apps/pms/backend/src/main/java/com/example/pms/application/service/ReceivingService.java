@@ -1,8 +1,18 @@
 package com.example.pms.application.service;
 
 import com.example.pms.application.port.in.ReceivingUseCase;
+import com.example.pms.application.port.in.command.ReceiveOrderCommand;
+import com.example.pms.application.port.out.PurchaseOrderDetailRepository;
+import com.example.pms.application.port.out.PurchaseOrderRepository;
 import com.example.pms.application.port.out.ReceivingRepository;
+import com.example.pms.domain.exception.ConcurrentUpdateException;
+import com.example.pms.domain.exception.DeliveryLocationNotSpecifiedException;
+import com.example.pms.domain.exception.InvalidOrderStateException;
+import com.example.pms.domain.exception.PurchaseOrderNotFoundException;
 import com.example.pms.domain.model.common.PageResult;
+import com.example.pms.domain.model.purchase.PurchaseOrder;
+import com.example.pms.domain.model.purchase.PurchaseOrderDetail;
+import com.example.pms.domain.model.purchase.PurchaseOrderStatus;
 import com.example.pms.domain.model.purchase.Receiving;
 import com.example.pms.domain.model.purchase.ReceivingType;
 import org.springframework.stereotype.Service;
@@ -21,9 +31,19 @@ import java.util.Optional;
 public class ReceivingService implements ReceivingUseCase {
 
     private final ReceivingRepository receivingRepository;
+    private final PurchaseOrderRepository purchaseOrderRepository;
+    private final PurchaseOrderDetailRepository purchaseOrderDetailRepository;
+    private final StockUpdater stockUpdater;
 
-    public ReceivingService(ReceivingRepository receivingRepository) {
+    public ReceivingService(
+            ReceivingRepository receivingRepository,
+            PurchaseOrderRepository purchaseOrderRepository,
+            PurchaseOrderDetailRepository purchaseOrderDetailRepository,
+            StockUpdater stockUpdater) {
         this.receivingRepository = receivingRepository;
+        this.purchaseOrderRepository = purchaseOrderRepository;
+        this.purchaseOrderDetailRepository = purchaseOrderDetailRepository;
+        this.stockUpdater = stockUpdater;
     }
 
     @Override
@@ -65,6 +85,61 @@ public class ReceivingService implements ReceivingUseCase {
         receivingRepository.save(receiving);
         return receivingRepository.findByReceivingNumber(receivingNumber)
             .orElseThrow(() -> new IllegalStateException("入荷受入の登録に失敗しました"));
+    }
+
+    @Override
+    public Receiving receiveOrder(ReceiveOrderCommand command) {
+        String orderNumber = command.purchaseOrderNumber();
+        PurchaseOrder order = purchaseOrderRepository.findByPurchaseOrderNumber(orderNumber)
+            .orElseThrow(() -> new PurchaseOrderNotFoundException(orderNumber));
+        requireReceivable(order);
+
+        List<PurchaseOrderDetail> details = purchaseOrderDetailRepository.findByPurchaseOrderNumber(orderNumber);
+        PurchaseOrderDetail detail = details.stream()
+            .filter(d -> d.getLineNumber().equals(command.lineNumber()))
+            .findFirst()
+            .orElseThrow(() -> new PurchaseOrderNotFoundException(orderNumber, command.lineNumber()));
+        if (detail.getDeliveryLocationCode() == null) {
+            throw new DeliveryLocationNotSpecifiedException(orderNumber, command.lineNumber());
+        }
+
+        detail.receive(command.quantity());
+        detail.setUpdatedBy("system");
+        if (!purchaseOrderDetailRepository.updateReceived(detail)) {
+            throw new ConcurrentUpdateException("発注 " + orderNumber + " 行 " + command.lineNumber());
+        }
+        boolean allReceived = details.stream().allMatch(d -> Boolean.TRUE.equals(d.getCompletedFlag()));
+        purchaseOrderRepository.updateStatus(order.getId(),
+            allReceived ? PurchaseOrderStatus.RECEIVED : PurchaseOrderStatus.PARTIALLY_RECEIVED);
+        stockUpdater.update(detail.getDeliveryLocationCode(), detail.getItemCode(),
+            stock -> stock.receive(command.quantity()));
+
+        return createReceiving(toReceiving(command, detail));
+    }
+
+    private void requireReceivable(PurchaseOrder order) {
+        if (order.getStatus() != PurchaseOrderStatus.ORDERED
+                && order.getStatus() != PurchaseOrderStatus.PARTIALLY_RECEIVED) {
+            throw new InvalidOrderStateException(
+                order.getPurchaseOrderNumber(),
+                order.getStatus().getDisplayName(),
+                "発注済 or 一部入荷");
+        }
+    }
+
+    private Receiving toReceiving(ReceiveOrderCommand command, PurchaseOrderDetail detail) {
+        boolean receivedAtOnce = command.quantity().compareTo(detail.getOrderQuantity()) == 0;
+        return Receiving.builder()
+            .purchaseOrderNumber(command.purchaseOrderNumber())
+            .lineNumber(command.lineNumber())
+            .receivingDate(command.receivingDate() != null ? command.receivingDate() : LocalDate.now())
+            .receiverCode(command.receiverCode())
+            .receivingType(receivedAtOnce ? ReceivingType.NORMAL : ReceivingType.SPLIT)
+            .itemCode(detail.getItemCode())
+            .miscellaneousItemFlag(detail.getMiscellaneousItemFlag())
+            .receivingQuantity(command.quantity())
+            .remarks(command.remarks())
+            .build();
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.example.pms.application.port.in;
 
+import com.example.pms.application.port.in.command.ReceiveOrderCommand;
 import com.example.pms.domain.model.common.PageResult;
 import com.example.pms.domain.model.purchase.Receiving;
 import com.example.pms.domain.model.purchase.ReceivingType;
@@ -53,6 +54,14 @@ public interface ReceivingUseCase {
      * @return 登録した入荷受入
      */
     Receiving createReceiving(Receiving receiving);
+
+    /**
+     * 発注に対する入荷を登録し、発注の入荷済数量と納入場所の在庫に反映する.
+     *
+     * @param command 入荷の登録コマンド
+     * @return 登録した入荷受入
+     */
+    Receiving receiveOrder(ReceiveOrderCommand command);
 
     /**
      * 入荷受入を更新する.

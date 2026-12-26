@@ -3,12 +3,18 @@ package com.example.pms.infrastructure.in.rest;
 import com.example.pms.application.port.in.InventoryUseCase;
 import com.example.pms.domain.model.inventory.Stock;
 import com.example.pms.infrastructure.in.rest.dto.InventorySummaryResponse;
+import com.example.pms.infrastructure.in.rest.dto.IssueStockRequest;
+import com.example.pms.infrastructure.in.rest.dto.StockIssueResponse;
 import com.example.pms.infrastructure.in.rest.dto.StockResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -81,5 +87,19 @@ public class InventoryController {
         return ResponseEntity.ok(items.stream()
             .map(InventorySummaryResponse::from)
             .toList());
+    }
+
+    /**
+     * 出庫を登録する.
+     *
+     * @param request 登録リクエスト
+     * @return 登録した出庫
+     */
+    @PostMapping("/issues")
+    @Operation(summary = "出庫の登録",
+        description = "作業指示によらない出庫を登録し、在庫（合格数）を減らす。合格数を超える出庫は拒否する")
+    public ResponseEntity<StockIssueResponse> issueStock(@Valid @RequestBody IssueStockRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(StockIssueResponse.from(inventoryUseCase.issueStock(request.toCommand())));
     }
 }

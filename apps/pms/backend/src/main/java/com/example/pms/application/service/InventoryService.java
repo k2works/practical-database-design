@@ -1,18 +1,24 @@
 package com.example.pms.application.service;
 
 import com.example.pms.application.port.in.InventoryUseCase;
+import com.example.pms.application.port.in.command.IssueStockCommand;
 import com.example.pms.application.port.out.ItemRepository;
+import com.example.pms.application.port.out.StockAdjustmentRepository;
 import com.example.pms.application.port.out.StockRepository;
 import com.example.pms.domain.model.inventory.Stock;
+import com.example.pms.domain.model.inventory.StockAdjustment;
 import com.example.pms.domain.model.item.Item;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * 在庫サービス（Application Service）.
@@ -22,12 +28,22 @@ import java.util.Map;
 @SuppressWarnings("PMD.UseConcurrentHashMap")
 public class InventoryService implements InventoryUseCase {
 
+    private static final String ISSUE_REASON_CODE = "ISSUE";
+
     private final StockRepository stockRepository;
     private final ItemRepository itemRepository;
+    private final StockAdjustmentRepository stockAdjustmentRepository;
+    private final StockUpdater stockUpdater;
 
-    public InventoryService(StockRepository stockRepository, ItemRepository itemRepository) {
+    public InventoryService(
+            StockRepository stockRepository,
+            ItemRepository itemRepository,
+            StockAdjustmentRepository stockAdjustmentRepository,
+            StockUpdater stockUpdater) {
         this.stockRepository = stockRepository;
         this.itemRepository = itemRepository;
+        this.stockAdjustmentRepository = stockAdjustmentRepository;
+        this.stockUpdater = stockUpdater;
     }
 
     @Override
@@ -104,6 +120,30 @@ public class InventoryService implements InventoryUseCase {
     public Stock getStock(String itemCode, String locationCode) {
         return stockRepository.findByLocationAndItem(locationCode, itemCode)
             .orElse(Stock.empty(locationCode, itemCode));
+    }
+
+    @Override
+    @Transactional
+    public StockAdjustment issueStock(IssueStockCommand command) {
+        stockUpdater.update(command.locationCode(), command.itemCode(), stock -> stock.issue(command.quantity()));
+
+        StockAdjustment adjustment = StockAdjustment.builder()
+            .adjustmentNumber(generateIssueNumber())
+            .itemCode(command.itemCode())
+            .locationCode(command.locationCode())
+            .adjustmentDate(command.issueDate() != null ? command.issueDate() : LocalDate.now())
+            .adjusterCode(command.staffCode() != null ? command.staffCode() : "system")
+            .adjustmentQuantity(command.quantity().negate())
+            .reasonCode(ISSUE_REASON_CODE)
+            .createdBy("system")
+            .updatedBy("system")
+            .build();
+        stockAdjustmentRepository.save(adjustment);
+        return adjustment;
+    }
+
+    private String generateIssueNumber() {
+        return "ISS-" + UUID.randomUUID().toString().substring(0, 13).toUpperCase(Locale.ROOT);
     }
 
     private InventorySummary.StockState calculateStockState(BigDecimal totalQuantity, BigDecimal safetyStock) {

@@ -76,6 +76,7 @@ public class PurchaseOrderForm {
      */
     public CreatePurchaseOrderCommand toCommand() {
         return new CreatePurchaseOrderCommand(
+            null,
             supplierCode,
             ordererCode,
             departmentCode,

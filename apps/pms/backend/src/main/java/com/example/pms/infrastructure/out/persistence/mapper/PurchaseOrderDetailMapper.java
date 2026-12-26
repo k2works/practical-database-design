@@ -15,5 +15,6 @@ public interface PurchaseOrderDetailMapper {
             @Param("purchaseOrderNumber") String purchaseOrderNumber,
             @Param("lineNumber") Integer lineNumber);
     List<PurchaseOrderDetail> findAll();
+    int updateReceived(PurchaseOrderDetail detail);
     void deleteAll();
 }

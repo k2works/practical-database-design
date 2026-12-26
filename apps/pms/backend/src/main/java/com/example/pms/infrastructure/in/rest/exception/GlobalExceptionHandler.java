@@ -1,14 +1,18 @@
 package com.example.pms.infrastructure.in.rest.exception;
 
+import com.example.pms.domain.exception.ConcurrentUpdateException;
 import com.example.pms.domain.exception.DomainException;
 import com.example.pms.domain.exception.DuplicateItemException;
+import com.example.pms.domain.exception.ExcessReceivingException;
 import com.example.pms.domain.exception.InsufficientInventoryException;
 import com.example.pms.domain.exception.InvalidOrderStateException;
 import com.example.pms.domain.exception.ItemNotFoundException;
 import com.example.pms.domain.exception.PurchaseOrderNotFoundException;
+import com.example.pms.domain.exception.ReceivingNotFoundException;
 import com.example.pms.domain.exception.WorkOrderNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -59,6 +63,74 @@ public class GlobalExceptionHandler {
             HttpStatus.CONFLICT, ex.getMessage());
         problem.setTitle("品目コード重複");
         problem.setType(URI.create(ERROR_BASE_URI + "duplicate-item"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    /**
+     * 入荷が見つかりませんの例外をハンドリング.
+     *
+     * @param ex 例外
+     * @return ProblemDetail
+     */
+    @ExceptionHandler(ReceivingNotFoundException.class)
+    public ProblemDetail handleReceivingNotFoundException(ReceivingNotFoundException ex) {
+        LOGGER.warn("入荷が見つかりません: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("入荷が見つかりません");
+        problem.setType(URI.create(ERROR_BASE_URI + "receiving-not-found"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    /**
+     * 発注残の超過の例外をハンドリング.
+     *
+     * @param ex 例外
+     * @return ProblemDetail
+     */
+    @ExceptionHandler(ExcessReceivingException.class)
+    public ProblemDetail handleExcessReceivingException(ExcessReceivingException ex) {
+        LOGGER.warn("発注残の超過: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle("発注残の超過");
+        problem.setType(URI.create(ERROR_BASE_URI + "excess-receiving"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    /**
+     * 同時更新の競合の例外をハンドリング.
+     *
+     * @param ex 例外
+     * @return ProblemDetail
+     */
+    @ExceptionHandler(ConcurrentUpdateException.class)
+    public ProblemDetail handleConcurrentUpdateException(ConcurrentUpdateException ex) {
+        LOGGER.warn("同時更新の競合: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("同時更新の競合");
+        problem.setType(URI.create(ERROR_BASE_URI + "concurrent-update"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    /**
+     * 番号または行の重複の例外をハンドリング.
+     *
+     * @param ex 例外
+     * @return ProblemDetail
+     */
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ProblemDetail handleDuplicateKeyException(DuplicateKeyException ex) {
+        LOGGER.warn("番号または行の重複: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.CONFLICT, "同じ番号または行が先に登録されました。もう一度実行してください");
+        problem.setTitle("番号または行の重複");
+        problem.setType(URI.create(ERROR_BASE_URI + "duplicate-key"));
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
