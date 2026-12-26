@@ -314,6 +314,34 @@ class ShipmentApiIntegrationTest extends IntegrationTestBase {
         }
     }
 
+    @Nested
+    @DisplayName("出荷番号の採番")
+    class ShipmentNumbering {
+
+        @Test
+        @DisplayName("出荷日が今日でない出荷を続けて登録しても番号が重ならない")
+        void shouldAssignUniqueNumbersForShipmentsNotDatedToday() {
+            // When: 出荷日が 1 週間ずつ違う出荷を続けて登録
+            ShipmentResponse first = createShipment(LocalDate.now().plusWeeks(1));
+            ShipmentResponse second = createShipment(LocalDate.now().plusWeeks(2));
+
+            // Then: 連続した別の番号が付く
+            assertThat(first.shipmentNumber()).endsWith("-0001");
+            assertThat(second.shipmentNumber()).endsWith("-0002");
+        }
+
+        private ShipmentResponse createShipment(LocalDate shipmentDate) {
+            OrderResponse order = createOrder();
+            return getRestClient()
+                .post()
+                .uri(API_PATH)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(createShipmentRequest(shipmentDate, order, getOrderDetails(order)))
+                .retrieve()
+                .body(ShipmentResponse.class);
+        }
+    }
+
     /**
      * 受注を作成.
      */
@@ -380,6 +408,11 @@ class ShipmentApiIntegrationTest extends IntegrationTestBase {
      */
     private CreateShipmentRequest createShipmentRequest(
             OrderResponse order, OrderDetailResponse... orderDetails) {
+        return createShipmentRequest(LocalDate.now(), order, orderDetails);
+    }
+
+    private CreateShipmentRequest createShipmentRequest(
+            LocalDate shipmentDate, OrderResponse order, OrderDetailResponse... orderDetails) {
         List<CreateShipmentDetailRequest> details = new ArrayList<>();
         for (OrderDetailResponse detail : orderDetails) {
             details.add(new CreateShipmentDetailRequest(
@@ -395,7 +428,7 @@ class ShipmentApiIntegrationTest extends IntegrationTestBase {
         }
 
         return new CreateShipmentRequest(
-            LocalDate.now(),
+            shipmentDate,
             order.id(),
             "CUS-INT-001",
             "00",

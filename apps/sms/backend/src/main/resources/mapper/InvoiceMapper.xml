@@ -465,4 +465,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "請求データ"
     </delete>
+
+    <select id="findMaxInvoiceNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("請求番号") FROM "請求データ"
+        WHERE "請求番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

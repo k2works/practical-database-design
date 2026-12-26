@@ -314,6 +314,23 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
         }
     }
 
+    @Nested
+    @DisplayName("請求番号の最大値")
+    class MaxNumber {
+
+        @Test
+        @DisplayName("日付に関係なくプレフィックスが一致する番号の最大値を取得できる")
+        void canFindMaxNumberByPrefix() {
+            invoiceRepository.save(createInvoice("INV-20250110-0001", LocalDate.of(2025, 1, 17)));
+            invoiceRepository.save(createInvoice("INV-20250110-0003", LocalDate.of(2025, 1, 24)));
+            invoiceRepository.save(createInvoice("INV-20250111-0005", LocalDate.of(2025, 1, 10)));
+
+            assertThat(invoiceRepository.findMaxInvoiceNumberByPrefix("INV-20250110-"))
+                    .contains("INV-20250110-0003");
+            assertThat(invoiceRepository.findMaxInvoiceNumberByPrefix("INV-20250112-")).isEmpty();
+        }
+    }
+
     private Invoice createInvoice(String invoiceNumber, LocalDate invoiceDate) {
         return Invoice.builder()
                 .invoiceNumber(invoiceNumber)

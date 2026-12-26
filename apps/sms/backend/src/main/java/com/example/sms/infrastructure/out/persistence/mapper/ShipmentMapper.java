@@ -58,4 +58,6 @@ public interface ShipmentMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxShipmentNumberByPrefix(@Param("prefix") String prefix);
 }

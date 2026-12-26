@@ -193,9 +193,10 @@ public class ShipmentService implements ShipmentUseCase {
 
     private String generateShipmentNumber() {
         String datePrefix = LocalDate.now().format(SHIPMENT_NUMBER_FORMAT);
-        List<Shipment> todayShipments = shipmentRepository.findByShipmentDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayShipments.size() + 1;
-        return String.format("SHP-%s-%04d", datePrefix, sequence);
+        String prefix = "SHP-" + datePrefix + "-";
+        int nextSequence = shipmentRepository.findMaxShipmentNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 }

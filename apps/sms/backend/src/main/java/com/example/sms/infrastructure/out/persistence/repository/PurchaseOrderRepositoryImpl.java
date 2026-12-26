@@ -122,4 +122,9 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepository {
     public void deleteAll() {
         purchaseOrderMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxPurchaseOrderNumberByPrefix(String prefix) {
+        return purchaseOrderMapper.findMaxPurchaseOrderNumberByPrefix(prefix);
+    }
 }

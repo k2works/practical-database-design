@@ -285,6 +285,23 @@ class StocktakingRepositoryTest extends BaseIntegrationTest {
         }
     }
 
+    @Nested
+    @DisplayName("棚卸番号の最大値")
+    class MaxNumber {
+
+        @Test
+        @DisplayName("日付に関係なくプレフィックスが一致する番号の最大値を取得できる")
+        void canFindMaxNumberByPrefix() {
+            stocktakingRepository.save(createStocktaking("STK-20250110-0001", LocalDate.of(2025, 1, 17)));
+            stocktakingRepository.save(createStocktaking("STK-20250110-0003", LocalDate.of(2025, 1, 24)));
+            stocktakingRepository.save(createStocktaking("STK-20250111-0005", LocalDate.of(2025, 1, 10)));
+
+            assertThat(stocktakingRepository.findMaxStocktakingNumberByPrefix("STK-20250110-"))
+                    .contains("STK-20250110-0003");
+            assertThat(stocktakingRepository.findMaxStocktakingNumberByPrefix("STK-20250112-")).isEmpty();
+        }
+    }
+
     private Stocktaking createStocktaking(String stocktakingNumber, LocalDate stocktakingDate) {
         return Stocktaking.builder()
                 .stocktakingNumber(stocktakingNumber)

@@ -330,4 +330,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "棚卸データ"
     </delete>
+
+    <select id="findMaxStocktakingNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("棚卸番号") FROM "棚卸データ"
+        WHERE "棚卸番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

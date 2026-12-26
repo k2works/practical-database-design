@@ -56,4 +56,6 @@ public interface QuotationMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxQuotationNumberByPrefix(@Param("prefix") String prefix);
 }

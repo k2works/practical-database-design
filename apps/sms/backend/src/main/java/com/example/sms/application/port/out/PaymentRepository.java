@@ -36,4 +36,12 @@ public interface PaymentRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる支払番号の最大値を取得.
+     *
+     * @param prefix 支払番号プレフィックス（例: PAY-20260110-）
+     * @return 最大支払番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxPaymentNumberByPrefix(String prefix);
 }

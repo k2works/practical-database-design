@@ -71,10 +71,11 @@ public class StocktakingService implements StocktakingUseCase {
 
     private String generateStocktakingNumber() {
         String datePrefix = LocalDate.now().format(STOCKTAKING_NUMBER_FORMAT);
-        List<Stocktaking> todayStocktakings = stocktakingRepository.findByStocktakingDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayStocktakings.size() + 1;
-        return String.format("STK-%s-%04d", datePrefix, sequence);
+        String prefix = "STK-" + datePrefix + "-";
+        int nextSequence = stocktakingRepository.findMaxStocktakingNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 
     @Override

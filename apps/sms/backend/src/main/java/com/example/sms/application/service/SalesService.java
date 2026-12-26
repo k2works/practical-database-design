@@ -199,9 +199,10 @@ public class SalesService implements SalesUseCase {
 
     private String generateSalesNumber() {
         String datePrefix = LocalDate.now().format(SALES_NUMBER_FORMAT);
-        List<Sales> todaySales = salesRepository.findBySalesDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todaySales.size() + 1;
-        return String.format("SLS-%s-%04d", datePrefix, sequence);
+        String prefix = "SLS-" + datePrefix + "-";
+        int nextSequence = salesRepository.findMaxSalesNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 }

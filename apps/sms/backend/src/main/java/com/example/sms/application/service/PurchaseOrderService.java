@@ -72,10 +72,11 @@ public class PurchaseOrderService implements PurchaseOrderUseCase {
 
     private String generatePurchaseOrderNumber() {
         String datePrefix = LocalDate.now().format(ORDER_NUMBER_FORMAT);
-        List<PurchaseOrder> todayOrders = purchaseOrderRepository.findByOrderDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayOrders.size() + 1;
-        return String.format("PO-%s-%04d", datePrefix, sequence);
+        String prefix = "PO-" + datePrefix + "-";
+        int nextSequence = purchaseOrderRepository.findMaxPurchaseOrderNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 
     @Override

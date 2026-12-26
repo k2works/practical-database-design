@@ -37,4 +37,12 @@ public interface PurchaseRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる仕入番号の最大値を取得.
+     *
+     * @param prefix 仕入番号プレフィックス（例: PUR-20260110-）
+     * @return 最大仕入番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxPurchaseNumberByPrefix(String prefix);
 }

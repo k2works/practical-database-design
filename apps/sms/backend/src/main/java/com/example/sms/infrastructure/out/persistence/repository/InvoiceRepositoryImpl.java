@@ -128,4 +128,9 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         invoiceMapper.deleteAllDetails();
         invoiceMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxInvoiceNumberByPrefix(String prefix) {
+        return invoiceMapper.findMaxInvoiceNumberByPrefix(prefix);
+    }
 }

@@ -102,4 +102,9 @@ public class SalesRepositoryImpl implements SalesRepository {
     public void deleteAll() {
         salesMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxSalesNumberByPrefix(String prefix) {
+        return salesMapper.findMaxSalesNumberByPrefix(prefix);
+    }
 }

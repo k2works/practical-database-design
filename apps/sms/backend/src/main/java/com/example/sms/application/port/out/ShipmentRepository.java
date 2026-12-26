@@ -36,4 +36,12 @@ public interface ShipmentRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる出荷番号の最大値を取得.
+     *
+     * @param prefix 出荷番号プレフィックス（例: SHP-20260110-）
+     * @return 最大出荷番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxShipmentNumberByPrefix(String prefix);
 }

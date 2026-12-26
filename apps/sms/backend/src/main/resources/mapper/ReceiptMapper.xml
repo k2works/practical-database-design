@@ -434,4 +434,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "入金データ"
     </delete>
+
+    <select id="findMaxReceiptNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("入金番号") FROM "入金データ"
+        WHERE "入金番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

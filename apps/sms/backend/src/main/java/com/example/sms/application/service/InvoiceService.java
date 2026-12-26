@@ -183,9 +183,10 @@ public class InvoiceService implements InvoiceUseCase {
 
     private String generateInvoiceNumber() {
         String datePrefix = LocalDate.now().format(INVOICE_NUMBER_FORMAT);
-        List<Invoice> todayInvoices = invoiceRepository.findByInvoiceDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayInvoices.size() + 1;
-        return String.format("INV-%s-%04d", datePrefix, sequence);
+        String prefix = "INV-" + datePrefix + "-";
+        int nextSequence = invoiceRepository.findMaxInvoiceNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 }

@@ -102,4 +102,9 @@ public class QuotationRepositoryImpl implements QuotationRepository {
     public void deleteAll() {
         quotationMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxQuotationNumberByPrefix(String prefix) {
+        return quotationMapper.findMaxQuotationNumberByPrefix(prefix);
+    }
 }

@@ -73,4 +73,6 @@ public interface InvoiceMapper {
     void deleteAllDetails();
 
     void deleteAll();
+
+    Optional<String> findMaxInvoiceNumberByPrefix(@Param("prefix") String prefix);
 }

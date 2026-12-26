@@ -142,9 +142,10 @@ public class ReceiptService implements ReceiptUseCase {
 
     private String generateReceiptNumber() {
         String datePrefix = LocalDate.now().format(RECEIPT_NUMBER_FORMAT);
-        List<Receipt> todayReceipts = receiptRepository.findByReceiptDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayReceipts.size() + 1;
-        return String.format("RCP-%s-%04d", datePrefix, sequence);
+        String prefix = "RCP-" + datePrefix + "-";
+        int nextSequence = receiptRepository.findMaxReceiptNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 }

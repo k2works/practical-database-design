@@ -86,10 +86,11 @@ public class PaymentService implements PaymentUseCase {
 
     private String generatePaymentNumber() {
         String datePrefix = LocalDate.now().format(PAYMENT_NUMBER_FORMAT);
-        List<Payment> todayPayments = paymentRepository.findByPaymentDueDateBetween(
-            LocalDate.now(), LocalDate.now());
-        int sequence = todayPayments.size() + 1;
-        return String.format("PAY-%s-%04d", datePrefix, sequence);
+        String prefix = "PAY-" + datePrefix + "-";
+        int nextSequence = paymentRepository.findMaxPaymentNumberByPrefix(prefix)
+            .map(maxNumber -> Integer.parseInt(maxNumber.substring(prefix.length())) + 1)
+            .orElse(1);
+        return String.format("%s%04d", prefix, nextSequence);
     }
 
     @Override

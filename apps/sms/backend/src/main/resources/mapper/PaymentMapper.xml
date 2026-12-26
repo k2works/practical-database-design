@@ -279,4 +279,9 @@
         DELETE FROM "支払データ"
     </delete>
 
+    <select id="findMaxPaymentNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("支払番号") FROM "支払データ"
+        WHERE "支払番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

@@ -256,4 +256,10 @@
     <delete id="deleteAll" databaseId="h2">
         DELETE FROM "売上データ"
     </delete>
+
+    <select id="findMaxSalesNumberByPrefix" resultType="java.lang.String">
+        SELECT MAX("売上番号") FROM "売上データ"
+        WHERE "売上番号" LIKE #{prefix} || '%'
+    </select>
+
 </mapper>

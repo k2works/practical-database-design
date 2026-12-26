@@ -40,4 +40,12 @@ public interface ReceivingRepository {
     void deleteById(Integer id);
 
     void deleteAll();
+
+    /**
+     * 指定プレフィックスで始まる入荷番号の最大値を取得.
+     *
+     * @param prefix 入荷番号プレフィックス（例: RCV-20260110-）
+     * @return 最大入荷番号（存在しない場合は empty）
+     */
+    Optional<String> findMaxReceivingNumberByPrefix(String prefix);
 }

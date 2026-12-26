@@ -122,4 +122,9 @@ public class ReceivingRepositoryImpl implements ReceivingRepository {
     public void deleteAll() {
         receivingMapper.deleteAll();
     }
+
+    @Override
+    public Optional<String> findMaxReceivingNumberByPrefix(String prefix) {
+        return receivingMapper.findMaxReceivingNumberByPrefix(prefix);
+    }
 }
