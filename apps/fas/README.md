@@ -112,6 +112,21 @@ cd apps/fas/backend
 - User Name: `sa`
 - Password: (空欄)
 
+### デモ用データを開始の状態に戻す
+
+登録したデータをすべて消し、起動した直後の状態に戻す API です。外部のシステムから、同じ状態で何度も動かすときに使います。
+
+- 既定では無効です。公開しているデモで使われないように、`app.demo-reset.enabled=true`（環境変数では `APP_DEMORESET_ENABLED=true`）を指定したときだけ有効になります
+- `demo` プロファイルでだけ使えます。メモリ上の H2 以外につながっているときは、起動に失敗します
+- 認証はありません。外部から届かない場所で使ってください
+- 戻している間に送った要求は、失敗することがあります。応答（204）を待ってから次の操作をしてください
+
+```bash
+./gradlew bootRun --args='--spring.profiles.active=demo --app.demo-reset.enabled=true'
+
+curl -X POST http://localhost:8081/api/demo/reset
+```
+
 ## 開発
 
 ### ビルド
