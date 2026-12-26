@@ -6,8 +6,11 @@ import java.util.List;
 
 /**
  * 発注登録コマンド.
+ *
+ * @param orderDate 発注日（null のときは当日）
  */
 public record CreatePurchaseOrderCommand(
+    LocalDate orderDate,
     String supplierCode,
     String ordererCode,
     String departmentCode,

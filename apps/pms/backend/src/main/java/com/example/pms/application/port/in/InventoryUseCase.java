@@ -1,6 +1,8 @@
 package com.example.pms.application.port.in;
 
+import com.example.pms.application.port.in.command.IssueStockCommand;
 import com.example.pms.domain.model.inventory.Stock;
+import com.example.pms.domain.model.inventory.StockAdjustment;
 import lombok.Builder;
 import lombok.Value;
 
@@ -42,6 +44,15 @@ public interface InventoryUseCase {
      * @return 在庫
      */
     Stock getStock(String itemCode, String locationCode);
+
+    /**
+     * 作業指示によらない出庫（出荷や需要による払い出し）を登録し、在庫を減らす.
+     * 払出データは作業指示が必須のため、在庫調整データに負の調整数で記録する.
+     *
+     * @param command 出庫の登録コマンド
+     * @return 記録した在庫調整
+     */
+    StockAdjustment issueStock(IssueStockCommand command);
 
     /**
      * 在庫検索条件.

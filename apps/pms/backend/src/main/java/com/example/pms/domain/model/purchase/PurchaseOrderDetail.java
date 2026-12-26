@@ -1,5 +1,6 @@
 package com.example.pms.domain.model.purchase;
 
+import com.example.pms.domain.exception.ExcessReceivingException;
 import com.example.pms.domain.model.item.Item;
 import com.example.pms.domain.model.plan.Order;
 import lombok.AllArgsConstructor;
@@ -50,4 +51,18 @@ public class PurchaseOrderDetail {
     private MiscellaneousItem miscellaneousItem;
     private List<Receiving> receivings;
     private List<Acceptance> acceptances;
+
+    /**
+     * 入荷を受け入れ、入荷済数量と完了フラグを更新する.
+     *
+     * @param quantity 入荷数量
+     */
+    public void receive(BigDecimal quantity) {
+        BigDecimal remaining = orderQuantity.subtract(receivedQuantity);
+        if (quantity.compareTo(remaining) > 0) {
+            throw new ExcessReceivingException(purchaseOrderNumber, lineNumber, quantity, remaining);
+        }
+        receivedQuantity = receivedQuantity.add(quantity);
+        completedFlag = receivedQuantity.compareTo(orderQuantity) == 0;
+    }
 }

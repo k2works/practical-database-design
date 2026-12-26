@@ -21,5 +21,13 @@ public interface PurchaseOrderDetailRepository {
 
     List<PurchaseOrderDetail> findAll();
 
+    /**
+     * 入荷済数量と完了フラグを更新（楽観ロック対応）.
+     *
+     * @param detail 発注明細
+     * @return 更新成功時 true、バージョン競合時 false
+     */
+    boolean updateReceived(PurchaseOrderDetail detail);
+
     void deleteAll();
 }

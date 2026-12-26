@@ -48,6 +48,11 @@ public class PurchaseOrderDetailRepositoryImpl implements PurchaseOrderDetailRep
     }
 
     @Override
+    public boolean updateReceived(PurchaseOrderDetail detail) {
+        return purchaseOrderDetailMapper.updateReceived(detail) > 0;
+    }
+
+    @Override
     public void deleteAll() {
         purchaseOrderDetailMapper.deleteAll();
     }

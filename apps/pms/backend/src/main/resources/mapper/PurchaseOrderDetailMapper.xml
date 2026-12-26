@@ -77,6 +77,17 @@
         SELECT * FROM "発注明細データ" ORDER BY "発注番号", "発注行番号"
     </select>
 
+    <!-- 入荷済数量の更新（楽観ロック対応） -->
+    <update id="updateReceived" parameterType="com.example.pms.domain.model.purchase.PurchaseOrderDetail">
+        UPDATE "発注明細データ"
+        SET "入荷済数量" = #{receivedQuantity},
+            "完了フラグ" = #{completedFlag},
+            "更新日時" = CURRENT_TIMESTAMP,
+            "更新者" = #{updatedBy},
+            "バージョン" = "バージョン" + 1
+        WHERE "ID" = #{id} AND "バージョン" = #{version}
+    </update>
+
     <!-- PostgreSQL用 DELETE -->
     <delete id="deleteAll" databaseId="postgresql">
         TRUNCATE TABLE "発注明細データ" CASCADE

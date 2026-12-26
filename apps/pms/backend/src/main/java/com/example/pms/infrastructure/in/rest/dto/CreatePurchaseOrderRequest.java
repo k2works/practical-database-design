@@ -1,6 +1,7 @@
 package com.example.pms.infrastructure.in.rest.dto;
 
 import com.example.pms.application.port.in.command.CreatePurchaseOrderCommand;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -17,6 +18,9 @@ import java.util.List;
  */
 @Data
 public class CreatePurchaseOrderRequest {
+
+    @Schema(description = "発注日（省略時は当日）")
+    private LocalDate orderDate;
 
     @NotBlank(message = "仕入先コードは必須です")
     private String supplierCode;
@@ -76,6 +80,7 @@ public class CreatePurchaseOrderRequest {
      */
     public CreatePurchaseOrderCommand toCommand() {
         return new CreatePurchaseOrderCommand(
+            orderDate,
             supplierCode,
             ordererCode,
             departmentCode,

@@ -55,7 +55,7 @@ public class PurchaseOrderService implements PurchaseOrderUseCase {
 
         PurchaseOrder order = PurchaseOrder.builder()
             .purchaseOrderNumber(orderNumber)
-            .orderDate(LocalDate.now())
+            .orderDate(command.orderDate() != null ? command.orderDate() : LocalDate.now())
             .supplierCode(command.supplierCode())
             .ordererCode(command.ordererCode())
             .departmentCode(command.departmentCode())
