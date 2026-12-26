@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class JournalCorrectionService {
 
     private final JournalRepository journalRepository;
+    private final JournalBalanceUpdater journalBalanceUpdater;
 
     /**
      * 仕訳を赤黒訂正する.
@@ -41,12 +42,14 @@ public class JournalCorrectionService {
         // 赤伝を作成
         var redSlip = createRedSlip(original);
         journalRepository.save(redSlip);
+        journalBalanceUpdater.add(redSlip);
 
         // 黒伝（訂正伝票）を登録
         if (!correctedJournal.isBalanced()) {
             throw new IllegalArgumentException("訂正仕訳の貸借が一致しません");
         }
         journalRepository.save(correctedJournal);
+        journalBalanceUpdater.add(correctedJournal);
 
         if (log.isInfoEnabled()) {
             log.info("赤黒訂正完了: 元伝票={}, 赤伝={}, 黒伝={}",
@@ -81,6 +84,7 @@ public class JournalCorrectionService {
         // 赤伝を作成
         var redSlip = createRedSlip(original);
         journalRepository.save(redSlip);
+        journalBalanceUpdater.add(redSlip);
 
         if (log.isInfoEnabled()) {
             log.info("仕訳取消完了: 元伝票={}, 赤伝={}",

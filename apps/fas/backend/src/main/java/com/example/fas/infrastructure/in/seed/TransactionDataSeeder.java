@@ -1,6 +1,9 @@
 package com.example.fas.infrastructure.in.seed;
 
+import com.example.fas.application.port.out.DailyAccountBalanceRepository;
 import com.example.fas.application.port.out.JournalRepository;
+import com.example.fas.application.port.out.MonthlyAccountBalanceRepository;
+import com.example.fas.application.service.JournalBalanceUpdater;
 import com.example.fas.domain.model.account.DebitCreditType;
 import com.example.fas.domain.model.journal.Journal;
 import com.example.fas.domain.model.journal.JournalDebitCreditDetail;
@@ -25,6 +28,9 @@ import org.springframework.stereotype.Component;
 public class TransactionDataSeeder {
 
     private final JournalRepository journalRepository;
+    private final DailyAccountBalanceRepository dailyAccountBalanceRepository;
+    private final MonthlyAccountBalanceRepository monthlyAccountBalanceRepository;
+    private final JournalBalanceUpdater journalBalanceUpdater;
 
     /**
      * すべてのトランザクションデータを投入.
@@ -41,6 +47,8 @@ public class TransactionDataSeeder {
     public void cleanAll() {
         log.info("トランザクションデータを削除中...");
         journalRepository.deleteAll();
+        dailyAccountBalanceRepository.deleteAll();
+        monthlyAccountBalanceRepository.deleteAll();
         log.info("トランザクションデータ削除完了");
     }
 
@@ -56,49 +64,54 @@ public class TransactionDataSeeder {
 
         // 4月1日：期首仕訳（前期繰越）
         if (journalRepository.findByVoucherNumber("J25040001").isEmpty()) {
-            journalRepository.save(createOpeningBalanceJournal());
+            save(createOpeningBalanceJournal());
             insertedCount++;
         }
 
         // 4月5日：売上計上（国内売上）
         if (journalRepository.findByVoucherNumber("J25040002").isEmpty()) {
-            journalRepository.save(createSalesJournal());
+            save(createSalesJournal());
             insertedCount++;
         }
 
         // 4月10日：経費計上（旅費交通費）
         if (journalRepository.findByVoucherNumber("J25040003").isEmpty()) {
-            journalRepository.save(createExpenseJournal());
+            save(createExpenseJournal());
             insertedCount++;
         }
 
         // 4月15日：材料仕入
         if (journalRepository.findByVoucherNumber("J25040004").isEmpty()) {
-            journalRepository.save(createPurchaseJournal());
+            save(createPurchaseJournal());
             insertedCount++;
         }
 
         // 4月20日：給与支払
         if (journalRepository.findByVoucherNumber("J25040005").isEmpty()) {
-            journalRepository.save(createPayrollJournal());
+            save(createPayrollJournal());
             insertedCount++;
         }
 
         // 4月25日：売掛金入金
         if (journalRepository.findByVoucherNumber("J25040006").isEmpty()) {
-            journalRepository.save(createReceiptJournal());
+            save(createReceiptJournal());
             insertedCount++;
         }
 
         // 4月30日：買掛金支払
         if (journalRepository.findByVoucherNumber("J25040007").isEmpty()) {
-            journalRepository.save(createPaymentJournal());
+            save(createPaymentJournal());
             insertedCount++;
         }
 
         if (log.isInfoEnabled()) {
             log.info("サンプル仕訳データ {}件 投入完了", insertedCount);
         }
+    }
+
+    private void save(Journal journal) {
+        journalRepository.save(journal);
+        journalBalanceUpdater.add(journal);
     }
 
     /**

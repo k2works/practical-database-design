@@ -16,6 +16,9 @@ public interface MonthlyAccountBalanceMapper {
     // 登録
     void insert(MonthlyAccountBalance balance);
 
+    // 借方・貸方を加算（UPSERT）
+    void upsert(MonthlyAccountBalance balance);
+
     // 複合キーで検索
     @SuppressWarnings("PMD.UseObjectForClearerAPI")
     MonthlyAccountBalance findByKey(

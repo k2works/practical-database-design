@@ -32,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class JournalImportHelper {
 
     private final JournalRepository journalRepository;
+    private final JournalBalanceUpdater journalBalanceUpdater;
 
     /**
      * 新規トランザクションで仕訳を作成.
@@ -48,6 +49,7 @@ public class JournalImportHelper {
         }
 
         journalRepository.save(journal);
+        journalBalanceUpdater.add(journal);
     }
 
     private Journal buildJournalFromCommand(CreateJournalCommand command) {

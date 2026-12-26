@@ -38,6 +38,9 @@ class JournalCorrectionServiceTest {
     @Mock
     private JournalRepository journalRepository;
 
+    @Mock
+    private JournalBalanceUpdater journalBalanceUpdater;
+
     @InjectMocks
     private JournalCorrectionService journalCorrectionService;
 

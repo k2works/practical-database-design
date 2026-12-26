@@ -53,6 +53,7 @@ public class JournalApplicationService implements JournalUseCase {
     private static final int MIN_CSV_COLUMNS = 6;
 
     private final JournalRepository journalRepository;
+    private final JournalBalanceUpdater journalBalanceUpdater;
     private final JournalImportHelper journalImportHelper;
 
     @Override
@@ -87,6 +88,7 @@ public class JournalApplicationService implements JournalUseCase {
         }
 
         journalRepository.save(journal);
+        journalBalanceUpdater.add(journal);
 
         return JournalResponse.from(journal);
     }
@@ -103,6 +105,7 @@ public class JournalApplicationService implements JournalUseCase {
 
         Journal reversal = createReversalJournal(original);
         journalRepository.save(reversal);
+        journalBalanceUpdater.add(reversal);
 
         return JournalResponse.from(reversal);
     }
@@ -110,8 +113,9 @@ public class JournalApplicationService implements JournalUseCase {
     @Override
     @Transactional
     public void deleteJournal(String voucherNumber) {
-        journalRepository.findByVoucherNumber(voucherNumber)
+        Journal journal = journalRepository.findWithDetails(voucherNumber)
                 .orElseThrow(() -> new JournalNotFoundException(voucherNumber));
+        journalBalanceUpdater.subtract(journal);
         journalRepository.delete(voucherNumber);
     }
 

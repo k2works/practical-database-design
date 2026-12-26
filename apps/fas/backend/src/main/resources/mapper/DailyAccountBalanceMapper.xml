@@ -34,7 +34,7 @@
     </resultMap>
 
     <!-- UPSERT -->
-    <insert id="upsert" parameterType="com.example.fas.domain.model.balance.DailyAccountBalance">
+    <insert id="upsert" parameterType="com.example.fas.domain.model.balance.DailyAccountBalance" databaseId="postgresql">
         INSERT INTO "日次勘定科目残高" (
             "起票日", "勘定科目コード", "補助科目コード",
             "部門コード", "プロジェクトコード", "決算仕訳フラグ",
@@ -61,6 +61,52 @@
             "貸方金額" = "日次勘定科目残高"."貸方金額" + EXCLUDED."貸方金額",
             "更新日時" = CURRENT_TIMESTAMP,
             "バージョン" = "日次勘定科目残高"."バージョン" + 1
+    </insert>
+
+    <!-- UPSERT（H2 は ON CONFLICT DO UPDATE に対応していないため MERGE を使う） -->
+    <insert id="upsert" parameterType="com.example.fas.domain.model.balance.DailyAccountBalance" databaseId="h2">
+        MERGE INTO "日次勘定科目残高" AS t
+        USING (
+            SELECT
+                CAST(#{postingDate} AS DATE) AS "起票日",
+                CAST(#{accountCode} AS VARCHAR) AS "勘定科目コード",
+                CAST(#{subAccountCode} AS VARCHAR) AS "補助科目コード",
+                CAST(#{departmentCode} AS VARCHAR) AS "部門コード",
+                CAST(#{projectCode} AS VARCHAR) AS "プロジェクトコード",
+                CASE WHEN #{closingJournalFlag} THEN 1 ELSE 0 END AS "決算仕訳フラグ",
+                CAST(#{debitAmount} AS DECIMAL(15, 0)) AS "借方金額",
+                CAST(#{creditAmount} AS DECIMAL(15, 0)) AS "貸方金額"
+        ) AS s
+        ON t."起票日" = s."起票日"
+            AND t."勘定科目コード" = s."勘定科目コード"
+            AND t."補助科目コード" = s."補助科目コード"
+            AND t."部門コード" = s."部門コード"
+            AND t."プロジェクトコード" = s."プロジェクトコード"
+            AND t."決算仕訳フラグ" = s."決算仕訳フラグ"
+        WHEN MATCHED THEN UPDATE SET
+            "借方金額" = t."借方金額" + s."借方金額",
+            "貸方金額" = t."貸方金額" + s."貸方金額",
+            "更新日時" = CURRENT_TIMESTAMP,
+            "バージョン" = t."バージョン" + 1
+        WHEN NOT MATCHED THEN INSERT (
+            "起票日",
+            "勘定科目コード",
+            "補助科目コード",
+            "部門コード",
+            "プロジェクトコード",
+            "決算仕訳フラグ",
+            "借方金額",
+            "貸方金額"
+        ) VALUES (
+            s."起票日",
+            s."勘定科目コード",
+            s."補助科目コード",
+            s."部門コード",
+            s."プロジェクトコード",
+            s."決算仕訳フラグ",
+            s."借方金額",
+            s."貸方金額"
+        )
     </insert>
 
     <!-- 複合キーで検索 -->

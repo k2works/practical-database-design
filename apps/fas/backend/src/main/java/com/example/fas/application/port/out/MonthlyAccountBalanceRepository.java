@@ -20,6 +20,14 @@ public interface MonthlyAccountBalanceRepository {
     void save(MonthlyAccountBalance balance);
 
     /**
+     * 借方金額・貸方金額を加算し、月末残高を更新（UPSERT）.
+     * 月初残高は変更しない。行がなければ月初残高 0 で登録する。
+     *
+     * @param balance 加算する借方金額・貸方金額を持つ月次残高
+     */
+    void upsert(MonthlyAccountBalance balance);
+
+    /**
      * 複合キーで検索.
      *
      * @param key 複合キー
