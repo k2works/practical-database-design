@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<database name="fas" schema="public" type="PostgreSQL - 16.11">
+<database name="fas" schema="public" type="PostgreSQL - 16.16">
    <sequences>
       <sequence increment="1" name="変更ログ_ログID_seq" startValue="1"/>
    </sequences>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../docs/mkdocs/assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4197,13 +4197,13 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="w">    </span><span class="n">jacoco</span>
 <span class="w">    </span><span class="n">checkstyle</span>
 <span class="w">    </span><span class="n">pmd</span>
-<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;org.springframework.boot&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;4.0.0&quot;</span>
-<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;io.spring.dependency-management&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;1.1.7&quot;</span>
-<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;com.github.spotbugs&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;6.0.27&quot;</span>
+<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">"org.springframework.boot"</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">"4.0.0"</span>
+<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">"io.spring.dependency-management"</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">"1.1.7"</span>
+<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">"com.github.spotbugs"</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">"6.0.27"</span>
 <span class="p">}</span>
 
-<span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example.sms&quot;</span>
-<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;0.0.1-SNAPSHOT&quot;</span>
+<span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.sms"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0.0.1-SNAPSHOT"</span>
 
 <span class="n">java</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">toolchain</span><span class="w"> </span><span class="p">{</span>
@@ -4216,60 +4216,60 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="p">}</span>
 
 <span class="c1">// バージョン管理</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">mybatisVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;4.0.0&quot;</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">testcontainersVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;1.20.4&quot;</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">mybatisVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"4.0.0"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">testcontainersVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1.20.4"</span>
 
 <span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// === implementation ===</span>
 <span class="w">    </span><span class="c1">// Spring Boot Starters</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-web&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-validation&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-jdbc&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-web"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-validation"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-jdbc"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// Database</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.mybatis.spring.boot:mybatis-spring-boot-starter:</span><span class="si">$</span><span class="n">mybatisVersion</span><span class="s">&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-flyway&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.flywaydb:flyway-database-postgresql&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.mybatis.spring.boot:mybatis-spring-boot-starter:</span><span class="si">$</span><span class="n">mybatisVersion</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-flyway"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.flywaydb:flyway-database-postgresql"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === runtimeOnly ===</span>
-<span class="w">    </span><span class="n">runtimeOnly</span><span class="p">(</span><span class="s">&quot;org.postgresql:postgresql&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">runtimeOnly</span><span class="p">(</span><span class="s">"org.postgresql:postgresql"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === compileOnly ===</span>
-<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">&quot;org.projectlombok:lombok&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">"org.projectlombok:lombok"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === annotationProcessor ===</span>
-<span class="w">    </span><span class="n">annotationProcessor</span><span class="p">(</span><span class="s">&quot;org.projectlombok:lombok&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">annotationProcessor</span><span class="p">(</span><span class="s">"org.projectlombok:lombok"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === testImplementation ===</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-test&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-testcontainers&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">&quot;org.mybatis.spring.boot:mybatis-spring-boot-starter-test:</span><span class="si">$</span><span class="n">mybatisVersion</span><span class="s">&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="s">&quot;org.testcontainers:testcontainers-bom:</span><span class="si">$</span><span class="n">testcontainersVersion</span><span class="s">&quot;</span><span class="p">))</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">&quot;org.testcontainers:junit-jupiter&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">&quot;org.testcontainers:postgresql&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-test"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-testcontainers"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.mybatis.spring.boot:mybatis-spring-boot-starter-test:</span><span class="si">$</span><span class="n">mybatisVersion</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="s">"org.testcontainers:testcontainers-bom:</span><span class="si">$</span><span class="n">testcontainersVersion</span><span class="s">"</span><span class="p">))</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.testcontainers:junit-jupiter"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.testcontainers:postgresql"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === testCompileOnly ===</span>
-<span class="w">    </span><span class="n">testCompileOnly</span><span class="p">(</span><span class="s">&quot;org.projectlombok:lombok&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testCompileOnly</span><span class="p">(</span><span class="s">"org.projectlombok:lombok"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === testAnnotationProcessor ===</span>
-<span class="w">    </span><span class="n">testAnnotationProcessor</span><span class="p">(</span><span class="s">&quot;org.projectlombok:lombok&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testAnnotationProcessor</span><span class="p">(</span><span class="s">"org.projectlombok:lombok"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1">// === testRuntimeOnly ===</span>
-<span class="w">    </span><span class="n">testRuntimeOnly</span><span class="p">(</span><span class="s">&quot;org.junit.platform:junit-platform-launcher&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">testRuntimeOnly</span><span class="p">(</span><span class="s">"org.junit.platform:junit-platform-launcher"</span><span class="p">)</span>
 <span class="p">}</span>
 
 <span class="n">tasks</span><span class="p">.</span><span class="na">withType</span><span class="o">&lt;</span><span class="n">Test</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">useJUnitPlatform</span><span class="p">()</span>
 <span class="w">    </span><span class="n">finalizedBy</span><span class="p">(</span><span class="n">tasks</span><span class="p">.</span><span class="na">jacocoTestReport</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">// TestContainers の共有を有効化</span>
-<span class="w">    </span><span class="n">jvmArgs</span><span class="p">(</span><span class="s">&quot;-Dtestcontainers.reuse.enable=true&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">jvmArgs</span><span class="p">(</span><span class="s">"-Dtestcontainers.reuse.enable=true"</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">// テストを順次実行（並列実行しない）</span>
 <span class="w">    </span><span class="n">maxParallelForks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
 <span class="p">}</span>
 
 <span class="c1">// JaCoCo</span>
 <span class="n">jacoco</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;0.8.14&quot;</span><span class="w"> </span><span class="c1">// Java 25 support</span>
+<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0.8.14"</span><span class="w"> </span><span class="c1">// Java 25 support</span>
 <span class="p">}</span>
 
 <span class="n">tasks</span><span class="p">.</span><span class="na">jacocoTestReport</span><span class="w"> </span><span class="p">{</span>
@@ -4282,8 +4282,8 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="w">        </span><span class="n">files</span><span class="p">(</span><span class="n">classDirectories</span><span class="p">.</span><span class="na">files</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">fileTree</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">exclude</span><span class="p">(</span>
-<span class="w">                    </span><span class="s">&quot;**/Application.class&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="s">&quot;**/Application</span><span class="err">$</span><span class="s">*.class&quot;</span>
+<span class="w">                    </span><span class="s">"**/Application.class"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"**/Application</span><span class="err">$</span><span class="s">*.class"</span>
 <span class="w">                </span><span class="p">)</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">})</span>
@@ -4292,64 +4292,64 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 
 <span class="c1">// Checkstyle</span>
 <span class="n">checkstyle</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;10.20.2&quot;</span>
-<span class="w">    </span><span class="n">configFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/checkstyle/checkstyle.xml&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"10.20.2"</span>
+<span class="w">    </span><span class="n">configFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/checkstyle/checkstyle.xml"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">isIgnoreFailures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>
 
 <span class="c1">// SpotBugs (Java 25 対応: 4.9.7+)</span>
 <span class="n">spotbugs</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">ignoreFailures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">    </span><span class="n">excludeFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/spotbugs/exclude.xml&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;4.9.8&quot;</span>
+<span class="w">    </span><span class="n">excludeFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/spotbugs/exclude.xml"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"4.9.8"</span>
 <span class="p">}</span>
 
 <span class="n">tasks</span><span class="p">.</span><span class="na">withType</span><span class="o">&lt;</span><span class="n">com</span><span class="p">.</span><span class="na">github</span><span class="p">.</span><span class="na">spotbugs</span><span class="p">.</span><span class="na">snom</span><span class="p">.</span><span class="na">SpotBugsTask</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">reports</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">&quot;html&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">reports</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"html"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">reports</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">&quot;xml&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">reports</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"xml"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1">// PMD (Java 25 対応: 7.16.0+)</span>
 <span class="n">pmd</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;7.16.0&quot;</span>
+<span class="w">    </span><span class="n">toolVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"7.16.0"</span>
 <span class="w">    </span><span class="n">isConsoleOutput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="w">    </span><span class="n">ruleSetFiles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">files</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/pmd/ruleset.xml&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ruleSetFiles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">files</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">rootDir</span><span class="si">}</span><span class="s">/config/pmd/ruleset.xml"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">ruleSets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">()</span>
 <span class="w">    </span><span class="n">isIgnoreFailures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>
 
 <span class="c1">// カスタムタスク: TDD用の継続的テスト実行</span>
-<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="o">&lt;</span><span class="n">Test</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;tdd&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Run tests in TDD mode (always executes)&quot;</span>
-<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;verification&quot;</span>
+<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="o">&lt;</span><span class="n">Test</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"tdd"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Run tests in TDD mode (always executes)"</span>
+<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"verification"</span>
 <span class="w">    </span><span class="n">useJUnitPlatform</span><span class="p">()</span>
 <span class="w">    </span><span class="n">testLogging</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">events</span><span class="p">(</span><span class="s">&quot;passed&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;skipped&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;failed&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">events</span><span class="p">(</span><span class="s">"passed"</span><span class="p">,</span><span class="w"> </span><span class="s">"skipped"</span><span class="p">,</span><span class="w"> </span><span class="s">"failed"</span><span class="p">)</span>
 <span class="w">        </span><span class="n">exceptionFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">gradle</span><span class="p">.</span><span class="na">api</span><span class="p">.</span><span class="na">tasks</span><span class="p">.</span><span class="na">testing</span><span class="p">.</span><span class="na">logging</span><span class="p">.</span><span class="na">TestExceptionFormat</span><span class="p">.</span><span class="na">FULL</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">outputs</span><span class="p">.</span><span class="na">upToDateWhen</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1">// カスタムタスク: 品質チェック全実行</span>
-<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="p">(</span><span class="s">&quot;qualityCheck&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Run all quality checks (Checkstyle, PMD, SpotBugs)&quot;</span>
-<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;verification&quot;</span>
-<span class="w">    </span><span class="n">dependsOn</span><span class="p">(</span><span class="s">&quot;checkstyleMain&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;checkstyleTest&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pmdMain&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pmdTest&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spotbugsMain&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spotbugsTest&quot;</span><span class="p">)</span>
+<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="p">(</span><span class="s">"qualityCheck"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Run all quality checks (Checkstyle, PMD, SpotBugs)"</span>
+<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"verification"</span>
+<span class="w">    </span><span class="n">dependsOn</span><span class="p">(</span><span class="s">"checkstyleMain"</span><span class="p">,</span><span class="w"> </span><span class="s">"checkstyleTest"</span><span class="p">,</span><span class="w"> </span><span class="s">"pmdMain"</span><span class="p">,</span><span class="w"> </span><span class="s">"pmdTest"</span><span class="p">,</span><span class="w"> </span><span class="s">"spotbugsMain"</span><span class="p">,</span><span class="w"> </span><span class="s">"spotbugsTest"</span><span class="p">)</span>
 <span class="p">}</span>
 
 <span class="c1">// カスタムタスク: すべてのテストと品質チェックを実行</span>
-<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="p">(</span><span class="s">&quot;fullCheck&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Run all tests and quality checks&quot;</span>
-<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;verification&quot;</span>
-<span class="w">    </span><span class="n">dependsOn</span><span class="p">(</span><span class="s">&quot;test&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;qualityCheck&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;jacocoTestReport&quot;</span><span class="p">)</span>
+<span class="n">tasks</span><span class="p">.</span><span class="na">register</span><span class="p">(</span><span class="s">"fullCheck"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Run all tests and quality checks"</span>
+<span class="w">    </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"verification"</span>
+<span class="w">    </span><span class="n">dependsOn</span><span class="p">(</span><span class="s">"test"</span><span class="p">,</span><span class="w"> </span><span class="s">"qualityCheck"</span><span class="p">,</span><span class="w"> </span><span class="s">"jacocoTestReport"</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="3-settingsgradlekts">3. settings.gradle.kts の設定<a class="headerlink" href="#3-settingsgradlekts" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="n">rootProject</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sms-backend&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">rootProject</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"sms-backend"</span>
 </code></pre></div>
 <h3 id="4-gradle-wrapperproperties">4. gradle-wrapper.properties の設定<a class="headerlink" href="#4-gradle-wrapperproperties" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="na">distributionBase</span><span class="o">=</span><span class="s">GRADLE_USER_HOME</span>
@@ -4371,13 +4371,13 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_USER:-postgres}</span>
 <span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_PASSWORD:-postgres}</span>
 <span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_DB:-sms}</span>
-<span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;Asia/Tokyo&#39;</span>
+<span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="s">'Asia/Tokyo'</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;${POSTGRES_PORT:-5432}:5432&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"${POSTGRES_PORT:-5432}:5432"</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres_data:/var/lib/postgresql/data</span>
 <span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;CMD-SHELL&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">${POSTGRES_USER:-postgres}&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">${POSTGRES_USER:-postgres}"</span><span class="p p-Indicator">]</span>
 <span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
 <span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
@@ -4388,19 +4388,19 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <h3 id="6-flyway">6. Flyway マイグレーションのセットアップ<a class="headerlink" href="#6-flyway" title="Permanent link">&para;</a></h3>
 <p><code>src/main/resources/db/migration/V001__create_enum_types.sql</code> を作成します。</p>
 <div class="highlight"><pre><span></span><code><span class="c1">-- 商品区分</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">商品区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;商品&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;製品&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;サービス&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;諸口&#39;</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">商品区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">'商品'</span><span class="p">,</span><span class="w"> </span><span class="s1">'製品'</span><span class="p">,</span><span class="w"> </span><span class="s1">'サービス'</span><span class="p">,</span><span class="w"> </span><span class="s1">'諸口'</span><span class="p">);</span>
 
 <span class="c1">-- 取引先区分</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">取引先区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;顧客&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;仕入先&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;両方&#39;</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">取引先区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">'顧客'</span><span class="p">,</span><span class="w"> </span><span class="s1">'仕入先'</span><span class="p">,</span><span class="w"> </span><span class="s1">'両方'</span><span class="p">);</span>
 
 <span class="c1">-- 税区分</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">税区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;外税&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;内税&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;非課税&#39;</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">税区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">'外税'</span><span class="p">,</span><span class="w"> </span><span class="s1">'内税'</span><span class="p">,</span><span class="w"> </span><span class="s1">'非課税'</span><span class="p">);</span>
 
 <span class="c1">-- 請求区分</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">請求区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;都度&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;締め&#39;</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">請求区分</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">'都度'</span><span class="p">,</span><span class="w"> </span><span class="s1">'締め'</span><span class="p">);</span>
 
 <span class="c1">-- 支払方法</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">支払方法</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;現金&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;振込&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;手形&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;小切手&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;その他&#39;</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="err">支払方法</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span><span class="w"> </span><span class="p">(</span><span class="s1">'現金'</span><span class="p">,</span><span class="w"> </span><span class="s1">'振込'</span><span class="p">,</span><span class="w"> </span><span class="s1">'手形'</span><span class="p">,</span><span class="w"> </span><span class="s1">'小切手'</span><span class="p">,</span><span class="w"> </span><span class="s1">'その他'</span><span class="p">);</span>
 </code></pre></div>
 <h3 id="7-testcontainers">7. TestContainers のセットアップ<a class="headerlink" href="#7-testcontainers" title="Permanent link">&para;</a></h3>
 <p>テスト用のデータベースコンテナを管理する基盤クラスを作成します。</p>
@@ -4425,7 +4425,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="w">    </span><span class="nd">@Bean</span>
 <span class="w">    </span><span class="nd">@ServiceConnection</span>
 <span class="w">    </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;?&gt;</span><span class="w"> </span><span class="nf">postgresContainer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">DockerImageName</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;postgres:16-alpine&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">DockerImageName</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"postgres:16-alpine"</span><span class="p">));</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4445,8 +4445,8 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 <span class="cm"> */</span>
 <span class="nd">@SpringBootTest</span>
 <span class="nd">@Import</span><span class="p">(</span><span class="n">TestcontainersConfiguration</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
-<span class="nd">@org.springframework.test.context.ActiveProfiles</span><span class="p">(</span><span class="s">&quot;test&quot;</span><span class="p">)</span>
-<span class="nd">@SuppressWarnings</span><span class="p">({</span><span class="s">&quot;PMD.AbstractClassWithoutAbstractMethod&quot;</span><span class="p">})</span>
+<span class="nd">@org.springframework.test.context.ActiveProfiles</span><span class="p">(</span><span class="s">"test"</span><span class="p">)</span>
+<span class="nd">@SuppressWarnings</span><span class="p">({</span><span class="s">"PMD.AbstractClassWithoutAbstractMethod"</span><span class="p">})</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BaseIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">    </span><span class="cm">/**</span>
@@ -4484,56 +4484,56 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>config/checkstyle<span cl
 
 <span class="kn">import static</span><span class="w"> </span><span class="nn">org.assertj.core.api.Assertions.assertThat</span><span class="p">;</span>
 
-<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">&quot;データベース接続&quot;</span><span class="p">)</span>
+<span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"データベース接続"</span><span class="p">)</span>
 <span class="kd">class</span> <span class="nc">DatabaseConnectionTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">BaseIntegrationTest</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">    </span><span class="nd">@Autowired</span>
 <span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">DataSource</span><span class="w"> </span><span class="n">dataSource</span><span class="p">;</span>
 
 <span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">&quot;PostgreSQLに接続できる&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"PostgreSQLに接続できる"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">canConnectToPostgres</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
 <span class="w">             </span><span class="n">Statement</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conn</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
-<span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span><span class="s">&quot;SELECT 1&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span><span class="s">"SELECT 1"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">()).</span><span class="na">isTrue</span><span class="p">();</span>
 <span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">&quot;商品区分ENUMが作成されている&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"商品区分ENUMが作成されている"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">productTypeEnumExists</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
 <span class="w">             </span><span class="n">Statement</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conn</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
 <span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span>
-<span class="w">                 </span><span class="s">&quot;SELECT unnest(enum_range(NULL::商品区分))::text&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="s">"SELECT unnest(enum_range(NULL::商品区分))::text"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">()).</span><span class="na">isTrue</span><span class="p">();</span>
-<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;商品&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"商品"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">&quot;取引先区分ENUMが作成されている&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"取引先区分ENUMが作成されている"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">partnerTypeEnumExists</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
 <span class="w">             </span><span class="n">Statement</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conn</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
 <span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span>
-<span class="w">                 </span><span class="s">&quot;SELECT unnest(enum_range(NULL::取引先区分))::text&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="s">"SELECT unnest(enum_range(NULL::取引先区分))::text"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">()).</span><span class="na">isTrue</span><span class="p">();</span>
-<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;顧客&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"顧客"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">&quot;税区分ENUMが作成されている&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@DisplayName</span><span class="p">(</span><span class="s">"税区分ENUMが作成されている"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">taxTypeEnumExists</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
 <span class="w">             </span><span class="n">Statement</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conn</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
 <span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span>
-<span class="w">                 </span><span class="s">&quot;SELECT unnest(enum_range(NULL::税区分))::text&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="s">"SELECT unnest(enum_range(NULL::税区分))::text"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">()).</span><span class="na">isTrue</span><span class="p">();</span>
-<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">&quot;外税&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">assertThat</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="s">"外税"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -4549,63 +4549,63 @@ BUILD<span class="w"> </span>SUCCESSFUL
 <h3 id="checkstyle">Checkstyle の設定<a class="headerlink" href="#checkstyle" title="Permanent link">&para;</a></h3>
 <p>Checkstyle は、Java のコーディング規約を検証するツールです。</p>
 <p><code>config/checkstyle/checkstyle.xml</code> を作成します。</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0"?&gt;</span>
 <span class="cp">&lt;!DOCTYPE module PUBLIC</span>
-<span class="cp">        &quot;-//Checkstyle//DTD Checkstyle Configuration 1.3//EN&quot;</span>
-<span class="cp">        &quot;https://checkstyle.org/dtds/configuration_1_3.dtd&quot;&gt;</span>
+<span class="cp">        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"</span>
+<span class="cp">        "https://checkstyle.org/dtds/configuration_1_3.dtd"&gt;</span>
 
-<span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Checker&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;charset&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;UTF-8&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;severity&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;warning&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;fileExtensions&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;java, properties, xml&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"Checker"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"charset"</span><span class="w"> </span><span class="na">value=</span><span class="s">"UTF-8"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"severity"</span><span class="w"> </span><span class="na">value=</span><span class="s">"warning"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"fileExtensions"</span><span class="w"> </span><span class="na">value=</span><span class="s">"java, properties, xml"</span><span class="nt">/&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- ファイルサイズのチェック --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;FileLength&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;max&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;500&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"FileLength"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="w"> </span><span class="na">value=</span><span class="s">"500"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/module&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- TreeWalker --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TreeWalker&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"TreeWalker"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- 命名規約 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ConstantName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LocalFinalVariableName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LocalVariableName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;MemberName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;MethodName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;PackageName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ParameterName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;StaticVariableName&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TypeName&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"ConstantName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"LocalFinalVariableName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"LocalVariableName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"MemberName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"MethodName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"PackageName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"ParameterName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"StaticVariableName"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"TypeName"</span><span class="nt">/&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- インポート --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AvoidStarImport&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;IllegalImport&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;RedundantImport&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;UnusedImports&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"AvoidStarImport"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"IllegalImport"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"RedundantImport"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"UnusedImports"</span><span class="nt">/&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- サイズ制限 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;MethodLength&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;max&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;150&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"MethodLength"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="w"> </span><span class="na">value=</span><span class="s">"150"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/module&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ParameterNumber&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;max&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;7&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"ParameterNumber"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="w"> </span><span class="na">value=</span><span class="s">"7"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/module&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- 空白 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;EmptyForIteratorPad&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GenericWhitespace&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;MethodParamPad&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NoWhitespaceAfter&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NoWhitespaceBefore&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;OperatorWrap&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ParenPad&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TypecastParenPad&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WhitespaceAfter&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WhitespaceAround&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"EmptyForIteratorPad"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"GenericWhitespace"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"MethodParamPad"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"NoWhitespaceAfter"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"NoWhitespaceBefore"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"OperatorWrap"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"ParenPad"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"TypecastParenPad"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"WhitespaceAfter"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"WhitespaceAround"</span><span class="nt">/&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- 複雑度 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;CyclomaticComplexity&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;max&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;module</span><span class="w"> </span><span class="na">name=</span><span class="s">"CyclomaticComplexity"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="w"> </span><span class="na">value=</span><span class="s">"10"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/module&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/module&gt;</span>
 <span class="nt">&lt;/module&gt;</span>
@@ -4613,84 +4613,84 @@ BUILD<span class="w"> </span>SUCCESSFUL
 <h3 id="pmd">PMD の設定<a class="headerlink" href="#pmd" title="Permanent link">&para;</a></h3>
 <p>PMD は、Java のコード品質を分析するツールです。</p>
 <p><code>config/pmd/ruleset.xml</code> を作成します。</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
-<span class="nt">&lt;ruleset</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Custom Rules&quot;</span>
-<span class="w">         </span><span class="na">xmlns=</span><span class="s">&quot;http://pmd.sourceforge.net/ruleset/2.0.0&quot;</span>
-<span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span>
-<span class="w">         </span><span class="na">xsi:schemaLocation=</span><span class="s">&quot;http://pmd.sourceforge.net/ruleset/2.0.0</span>
-<span class="s">         https://pmd.sourceforge.io/ruleset_2_0_0.xsd&quot;</span><span class="nt">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;ruleset</span><span class="w"> </span><span class="na">name=</span><span class="s">"Custom Rules"</span>
+<span class="w">         </span><span class="na">xmlns=</span><span class="s">"http://pmd.sourceforge.net/ruleset/2.0.0"</span>
+<span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">"http://www.w3.org/2001/XMLSchema-instance"</span>
+<span class="w">         </span><span class="na">xsi:schemaLocation=</span><span class="s">"http://pmd.sourceforge.net/ruleset/2.0.0</span>
+<span class="s">         https://pmd.sourceforge.io/ruleset_2_0_0.xsd"</span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;description&gt;</span>PMD<span class="w"> </span>Custom<span class="w"> </span>Ruleset<span class="nt">&lt;/description&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- ベストプラクティス --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/bestpractices.xml&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/bestpractices.xml"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- テストでは複数アサートを許可 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;UnitTestContainsTooManyAsserts&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"UnitTestContainsTooManyAsserts"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- ResultSet のチェックはテストコードでは必須ではない --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;CheckResultSet&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"CheckResultSet"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/rule&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- コードスタイル --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/codestyle.xml&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AtLeastOneConstructor&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;OnlyOneReturn&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LongVariable&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ShortVariable&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/codestyle.xml"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"AtLeastOneConstructor"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"OnlyOneReturn"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"LongVariable"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"ShortVariable"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- final パラメータは強制しない --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;MethodArgumentCouldBeFinal&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"MethodArgumentCouldBeFinal"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- ローカル変数の final は強制しない --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LocalVariableCouldBeFinal&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"LocalVariableCouldBeFinal"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- デフォルトアクセス修飾子のコメントは強制しない --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;CommentDefaultAccessModifier&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"CommentDefaultAccessModifier"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- var の使用を許可 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;UseExplicitTypes&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"UseExplicitTypes"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/rule&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- 設計 --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/design.xml&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LawOfDemeter&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LoosePackageCoupling&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/design.xml"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"LawOfDemeter"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"LoosePackageCoupling"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- Spring Boot Application クラスは例外 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;UseUtilityClass&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"UseUtilityClass"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- データモデルはフィールド数が多くなることがある --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TooManyFields&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"TooManyFields"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/rule&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- マルチスレッド --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/multithreading.xml&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/multithreading.xml"</span><span class="nt">/&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- エラープローン --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/errorprone.xml&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/errorprone.xml"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- テストで文字列リテラルの重複は許可 --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AvoidDuplicateLiterals&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"AvoidDuplicateLiterals"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- @TestConfiguration クラスはテストケースを持たない --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TestClassWithoutTestCases&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"TestClassWithoutTestCases"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/rule&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- パフォーマンス --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/performance.xml&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/performance.xml"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/ruleset&gt;</span>
 </code></pre></div>
 <h3 id="spotbugs">SpotBugs の設定<a class="headerlink" href="#spotbugs" title="Permanent link">&para;</a></h3>
 <p><code>config/spotbugs/exclude.xml</code> を作成します。</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
 <span class="nt">&lt;FindBugsFilter&gt;</span>
 <span class="w">    </span><span class="cm">&lt;!-- Application クラスの除外 --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Match&gt;</span>
-<span class="w">        </span><span class="nt">&lt;Class</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;com.example.sms.Application&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Class</span><span class="w"> </span><span class="na">name=</span><span class="s">"com.example.sms.Application"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/Match&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- Lombok 生成コードの除外 --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Match&gt;</span>
-<span class="w">        </span><span class="nt">&lt;Bug</span><span class="w"> </span><span class="na">pattern=</span><span class="s">&quot;EI_EXPOSE_REP&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Bug</span><span class="w"> </span><span class="na">pattern=</span><span class="s">"EI_EXPOSE_REP"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/Match&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Match&gt;</span>
-<span class="w">        </span><span class="nt">&lt;Bug</span><span class="w"> </span><span class="na">pattern=</span><span class="s">&quot;EI_EXPOSE_REP2&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Bug</span><span class="w"> </span><span class="na">pattern=</span><span class="s">"EI_EXPOSE_REP2"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/Match&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- テストクラスの除外 --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Match&gt;</span>
-<span class="w">        </span><span class="nt">&lt;Source</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;~.*Test\.java&quot;</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Source</span><span class="w"> </span><span class="na">name=</span><span class="s">"~.*Test\.java"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/Match&gt;</span>
 <span class="nt">&lt;/FindBugsFilter&gt;</span>
 </code></pre></div>
@@ -4729,22 +4729,22 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <h4 id="packagejson">package.json<a class="headerlink" href="#packagejson" title="Permanent link">&para;</a></h4>
 <p>プロジェクトルートの <code>package.json</code> に以下の設定を追加します。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;practical-database-design&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;private&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;scripts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;prepare&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;husky&quot;</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"practical-database-design"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"private"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"prepare"</span><span class="p">:</span><span class="w"> </span><span class="s2">"husky"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;devDependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;husky&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^9.1.7&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;lint-staged&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^15.2.11&quot;</span>
+<span class="w">  </span><span class="nt">"devDependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"husky"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^9.1.7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lint-staged"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^15.2.11"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <h4 id="lintstagedrcsmsjson">.lintstagedrc.sms.json<a class="headerlink" href="#lintstagedrcsmsjson" title="Permanent link">&para;</a></h4>
 <p>SMS バックエンド用の lint-staged 設定ファイルを作成します。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;apps/sms/backend/src/**/*.java&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">&quot;bash -c &#39;cd apps/sms/backend &amp;&amp; ./gradlew checkstyleMain checkstyleTest pmdMain spotbugsMain --no-daemon&#39;&quot;</span>
+<span class="w">  </span><span class="nt">"apps/sms/backend/src/**/*.java"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"bash -c 'cd apps/sms/backend &amp;&amp; ./gradlew checkstyleMain checkstyleTest pmdMain spotbugsMain --no-daemon'"</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -4817,8 +4817,8 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <p><strong>解決策</strong>: <code>spring-boot-starter-flyway</code> を使用する</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// build.gradle.kts</span>
 <span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.springframework.boot:spring-boot-starter-flyway&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">&quot;org.flywaydb:flyway-database-postgresql&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.springframework.boot:spring-boot-starter-flyway"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"org.flywaydb:flyway-database-postgresql"</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>参考: <a href="https://www.danvega.dev/blog/2025/12/12/spring-boot-4-modularization">Spring Boot 4 Modularization</a></p>
@@ -4832,7 +4832,7 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <span class="w">    </span><span class="nd">@Bean</span>
 <span class="w">    </span><span class="nd">@ServiceConnection</span>
 <span class="w">    </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;?&gt;</span><span class="w"> </span><span class="nf">postgresContainer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">DockerImageName</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">&quot;postgres:16-alpine&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PostgreSQLContainer</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">DockerImageName</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"postgres:16-alpine"</span><span class="p">));</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
@@ -4852,25 +4852,25 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <p>PMD 7.x では一部のルールがカテゴリ間で移動されています。</p>
 <p><strong>解決策1</strong>: ruleset.xml で正しいカテゴリから除外する</p>
 <div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- コードスタイル --&gt;</span>
-<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/codestyle.xml&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LocalVariableCouldBeFinal&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;UseExplicitTypes&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/codestyle.xml"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"LocalVariableCouldBeFinal"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"UseExplicitTypes"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/rule&gt;</span>
 
 <span class="cm">&lt;!-- 設計 --&gt;</span>
-<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/design.xml&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TooManyFields&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/design.xml"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"TooManyFields"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/rule&gt;</span>
 
 <span class="cm">&lt;!-- エラープローン --&gt;</span>
-<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;category/java/errorprone.xml&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AvoidDuplicateLiterals&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;TestClassWithoutTestCases&quot;</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;rule</span><span class="w"> </span><span class="na">ref=</span><span class="s">"category/java/errorprone.xml"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"AvoidDuplicateLiterals"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"TestClassWithoutTestCases"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/rule&gt;</span>
 </code></pre></div>
 <p><strong>解決策2</strong>: <code>@SuppressWarnings</code> で個別に抑制する</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// Lombok @Builder.Default を使う場合はデフォルト値を明示する必要があるため</span>
-<span class="nd">@SuppressWarnings</span><span class="p">(</span><span class="s">&quot;PMD.RedundantFieldInitializer&quot;</span><span class="p">)</span>
+<span class="nd">@SuppressWarnings</span><span class="p">(</span><span class="s">"PMD.RedundantFieldInitializer"</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Partner</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nd">@Builder.Default</span>
 <span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">isCustomer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
@@ -4889,7 +4889,7 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <h2 id="tdd">TDD アプローチの導入<a class="headerlink" href="#tdd" title="Permanent link">&para;</a></h2>
 <h3 id="red-green-refactor">Red-Green-Refactor サイクル<a class="headerlink" href="#red-green-refactor" title="Permanent link">&para;</a></h3>
 <p>TDD の基本サイクルを、データベース設計に適用します。</p>
-<p><img src="data:image/svg+xml;base64,PD9wbGFudHVtbCAxLjIwMjYuMD8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgZGF0YS1kaWFncmFtLXR5cGU9IlNUQVRFIiBoZWlnaHQ9IjQzNXB4IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBzdHlsZT0id2lkdGg6MzAxcHg7aGVpZ2h0OjQzNXB4O2JhY2tncm91bmQ6I0ZGRkZGRjsiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDMwMSA0MzUiIHdpZHRoPSIzMDFweCIgem9vbUFuZFBhbj0ibWFnbmlmeSI+PHRpdGxlPlRERCYjMTI0Njk7JiMxMjQ1MjsmIzEyNDYzOyYjMTI1MjM7PC90aXRsZT48ZGVmcy8+PGc+PGcgY2xhc3M9InRpdGxlIiBkYXRhLXNvdXJjZS1saW5lPSIxIj48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODguNzkxNyIgeD0iOTkuMTQ0MiIgeT0iMjIuOTk1MSI+VEREJiMxMjQ2OTsmIzEyNDUyOyYjMTI0NjM7JiMxMjUyMzs8L3RleHQ+PC9nPjxnPjxyZWN0IGZpbGw9IiNGMUYxRjEiIGhlaWdodD0iNTAuMjY1NiIgcng9IjEyLjUiIHJ5PSIxMi41IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHdpZHRoPSIxNDAuMDAwOSIgeD0iOTUiIHk9IjEyNC4yOTY5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiB4MT0iOTUiIHgyPSIyMzUuMDAwOSIgeTE9IjE1MC41OTM4IiB5Mj0iMTUwLjU5MzgiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIyNy4yMjc1IiB4PSIxNTEuMzg2NyIgeT0iMTQyLjI5MiI+UmVkPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEyMC4wMDA5IiB4PSIxMDAiIHk9IjE2Ni43MzI0Ij4mIzIyODMzOyYjMjU5NDM7JiMxMjM3NzsmIzEyNDI3OyYjMTI0ODY7JiMxMjQ3MzsmIzEyNDg4OyYjMTI0MzQ7JiMyNjM2MDsmIzEyMzY3OzwvdGV4dD48L2c+PGc+PHJlY3QgZmlsbD0iI0YxRjFGMSIgaGVpZ2h0PSI1MC4yNjU2IiByeD0iMTIuNSIgcnk9IjEyLjUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgd2lkdGg9IjE2NC4wMDExIiB4PSI3IiB5PSIyNTEuNTY2OSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgeDE9IjciIHgyPSIxNzEuMDAxMSIgeTE9IjI3Ny44NjM4IiB5Mj0iMjc3Ljg2MzgiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0Mi43MDQxIiB4PSI2Ny42NDg1IiB5PSIyNjkuNTYyIj5HcmVlbjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNDQuMDAxMSIgeD0iMTIiIHk9IjI5NC4wMDI0Ij4mIzEyNDg2OyYjMTI0NzM7JiMxMjQ4ODsmIzEyNDM0OyYjMzY4OTA7JiMxMjM3NzsmIzI2MzY4OyYjMjM1Njc7JiMzODQ4MDsmIzEyMzk4OyYjMjM0NTU7JiMzNTAxMzs8L3RleHQ+PC9nPjxnPjxyZWN0IGZpbGw9IiNGMUYxRjEiIGhlaWdodD0iNTAuMjY1NiIgcng9IjEyLjUiIHJ5PSIxMi41IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHdpZHRoPSI5Mi4wMDA1IiB4PSIxMTkiIHk9IjM3OC44MjY5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiB4MT0iMTE5IiB4Mj0iMjExLjAwMDUiIHkxPSI0MDUuMTIzOCIgeTI9IjQwNS4xMjM4Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTkuMzU2NCIgeD0iMTM1LjMyMjEiIHk9IjM5Ni44MjIiPlJlZmFjdG9yPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjcyLjAwMDUiIHg9IjEyNCIgeT0iNDIxLjI2MjQiPiYjMTI0Njc7JiMxMjU0MDsmIzEyNDg5OyYjMTI0MzQ7JiMyNTkxMzsmIzIxODkyOzwvdGV4dD48L2c+PGVsbGlwc2UgY3g9IjE2NSIgY3k9IjUzLjI5NjkiIGZpbGw9IiMyMjIyMjIiIHJ4PSIxMCIgcnk9IjEwIiBzdHlsZT0ic3Ryb2tlOiMyMjIyMjI7c3Ryb2tlLXdpZHRoOjE7Ii8+PCEtLWxpbmsgKnN0YXJ0KiB0byByZWQtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMiIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiIGRhdGEtc291cmNlLWxpbmU9IjciIGlkPSJsbmszIj48cGF0aCBkPSJNMTY1LDYzLjY2NjkgQzE2NSw3Ny42MTY5IDE2NSw5OC4zMjY5IDE2NSwxMTguMDQ2OSIgZmlsbD0ibm9uZSIgaWQ9IipzdGFydCotdG8tcmVkIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gZmlsbD0iIzE4MTgxOCIgcG9pbnRzPSIxNjUsMTI0LjA0NjksMTY5LDExNS4wNDY5LDE2NSwxMTkuMDQ2OSwxNjEsMTE1LjA0NjksMTY1LDEyNC4wNDY5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjwhLS1saW5rIHJlZCB0byBncmVlbi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSIgZGF0YS1zb3VyY2UtbGluZT0iOCIgaWQ9ImxuazQiPjxwYXRoIGQ9Ik0xNTAuMTcsMTc0Ljg4NjkgQzEzNi43OCwxOTYuOTU2OSAxMjAuMjkyNiwyMjQuMTI3NCAxMDYuOTEyNiwyNDYuMTc3NCIgZmlsbD0ibm9uZSIgaWQ9InJlZC10by1ncmVlbiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxwb2x5Z29uIGZpbGw9IiMxODE4MTgiIHBvaW50cz0iMTAzLjgsMjUxLjMwNjksMTExLjg4ODYsMjQ1LjY4NzcsMTA2LjM5MzgsMjQ3LjAzMjMsMTA1LjA0OTIsMjQxLjUzNzYsMTAzLjgsMjUxLjMwNjkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIyNiIgeD0iMTMyLjU1IiB5PSIyMTcuNjMzOCI+JiMyMzQ1NTsmIzM1MDEzOzwvdGV4dD48L2c+PCEtLWxpbmsgZ3JlZW4gdG8gcmVmYWN0b3ItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiIGRhdGEtc291cmNlLWxpbmU9IjkiIGlkPSJsbms1Ij48cGF0aCBkPSJNOTIuNTUsMzAyLjAyNjkgQzk1LjQzLDMxNi4zOTY5IDEwMC40NSwzMzQuNTE2OSAxMDksMzQ4LjgyNjkgQzExNS41MiwzNTkuNzQ2OSAxMjAuNDE1NywzNjUuODUwNyAxMjkuNTQ1NywzNzQuMzgwNyIgZmlsbD0ibm9uZSIgaWQ9ImdyZWVuLXRvLXJlZmFjdG9yIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gZmlsbD0iIzE4MTgxOCIgcG9pbnRzPSIxMzMuOTMsMzc4LjQ3NjksMTMwLjA4NDQsMzY5LjQwOTgsMTMwLjI3NjUsMzc1LjA2MzQsMTI0LjYyMjksMzc1LjI1NTUsMTMzLjkzLDM3OC40NzY5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTA0LjAwMDEiIHg9IjExMCIgeT0iMzQ0Ljg5MzgiPiYjMTI1MjI7JiMxMjUwMTsmIzEyNDQ5OyYjMTI0NjM7JiMxMjQ3OTsmIzEyNTIyOyYjMTI1MzE7JiMxMjQ2NDs8L3RleHQ+PC9nPjwhLS1saW5rIHJlZmFjdG9yIHRvIHJlZC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA0IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSIgZGF0YS1zb3VyY2UtbGluZT0iMTAiIGlkPSJsbms2Ij48cGF0aCBkPSJNMTk3LjYzLDM3OC4zOTY5IEMyMDYuMjMsMzcwLjA1NjkgMjE0LjM4LDM1OS45OTY5IDIxOSwzNDguODI2OSBDMjQzLjk2LDI4OC40NjY5IDIwOC44MjU5LDIxOC4xMDEyIDE4NC45NDU5LDE3OS45OTEyIiBmaWxsPSJub25lIiBpZD0icmVmYWN0b3ItdG8tcmVkIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBvbHlnb24gZmlsbD0iIzE4MTgxOCIgcG9pbnRzPSIxODEuNzYsMTc0LjkwNjksMTgzLjE0OTMsMTg0LjY1NzMsMTg0LjQxNDksMTc5LjE0MzgsMTg5LjkyODMsMTgwLjQwOTQsMTgxLjc2LDE3NC45MDY5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNjUuMDAwMSIgeD0iMjI4LjA4IiB5PSIyODEuMjYzOCI+JiMyNzQyNTsmIzEyMzk4OyYjMTI0ODY7JiMxMjQ3MzsmIzEyNDg4OzwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgQXlhaW9LYkwyNzVuVVRvcXpON0phaVREd255dGgtUllBWXY5QjRiTEswZkFKTDVJSTJuTUE0ZkRLUjFJVUJmYXV4RWZxbnl0cGRwU3JGc3VrVXJucXl4N3BIc0Zjb096Y3h0WlNNQ19KOHp4S01mZzdiWE5FZVc1cjhVaXpjTjNCQTAxcC1PcUZEdEdfdEJjWENVRHd2d2tjX3pZU0lsMm5oSjR2OUJ5OGdZcjQweDhaQVJEWnZsdEY2eGsxRGF0UFVWSlFJclNORDVRaUdnd2tkT1dydDYxTjBYWW0tbzRjV2hYR1hHWHA2ZlV6Ulh2d2tFY1hJM1ZEa3E3U3BTX1JqaDAxTFMzREhNZXpqY1FYSzB0bWRxMDAwMDA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjMzM3B4O2hlaWdodDo0NTBweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iMzMzcHgiIGhlaWdodD0iNDUwcHgiIHZpZXdCb3g9IjAgMCAzMzMgNDUwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjExOC44NjkiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODguNzkyIiBmb250LXdlaWdodD0iNzAwIj5URETjgrXjgqTjgq/jg6s8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9InJlZCIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjMiPjxyZWN0IHg9IjEwMyIgeT0iMTI0LjI5NyIgd2lkdGg9IjE1OS45OTkiIGhlaWdodD0iNTIuNTk0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSIxMDMiIHkxPSIxNTAuNTk0IiB4Mj0iMjYyLjk5OSIgeTI9IjE1MC41OTQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjE2OS4zODYiIHk9IjE0Mi4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjI3LjIyOCI+UmVkPC90ZXh0Pjx0ZXh0IHg9IjEwOCIgeT0iMTY4LjU4OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTM5Ljk5OSI+5aSx5pWX44GZ44KL44OG44K544OI44KS5pu444GPPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJncmVlbiIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjQiPjxyZWN0IHg9IjciIHk9IjI1My44ODciIHdpZHRoPSIxODcuOTk5IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iNyIgeTE9IjI4MC4xODQiIHgyPSIxOTQuOTk5IiB5Mj0iMjgwLjE4NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iNzkuNjQ4IiB5PSIyNzEuODgyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0Mi43MDQiPkdyZWVuPC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSIyOTguMTc5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNjcuOTk5Ij7jg4bjgrnjg4jjgpLpgJrjgZnmnIDlsI/pmZDjga7lrp/oo4U8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9InJlZmFjdG9yIiBpZD0iZW50MDAwMyIgZGF0YS1zb3VyY2UtbGluZT0iNSI+PHJlY3QgeD0iMTMxIiB5PSIzODMuNDg3IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMTMxIiB5MT0iNDA5Ljc4NCIgeDI9IjIzNSIgeTI9IjQwOS43ODQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjE1My4zMjIiIHk9IjQwMS40ODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjU5LjM1NiI+UmVmYWN0b3I8L3RleHQ+PHRleHQgeD0iMTM2IiB5PSI0MjcuNzc5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4NCI+44Kz44O844OJ44KS5pS55ZaEPC90ZXh0PjwvZz48ZyBjbGFzcz0ic3RhcnRfZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSIuc3RhcnQuIiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iNyI+PGVsbGlwc2UgY3g9IjE4MyIgY3k9IjUzLjI5NyIgcng9IjEwIiByeT0iMTAiIGZpbGw9IiMyMjIiIHN0eWxlPSJzdHJva2U6IzIyMjtzdHJva2Utd2lkdGg6MTsiLz48L2c+PCEtLWxpbmsgKnN0YXJ0KiB0byByZWQtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNCIgZGF0YS1lbnRpdHktMj0iZW50MDAwMSIgaWQ9ImxuazUiIGRhdGEtc291cmNlLWxpbmU9IjciIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMTgzLDYzLjc3NyBDMTgzLDc3LjcxNyAxODMsOTkuMjE3IDE4MywxMTkuMDk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iKnN0YXJ0Ki10by1yZWQiLz48cG9seWdvbiBwb2ludHM9IjE4MywxMjQuMDk3LDE4NywxMTUuMDk3LDE4MywxMTkuMDk3LDE3OSwxMTUuMDk3LDE4MywxMjQuMDk3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayByZWQgdG8gZ3JlZW4tLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazYiIGRhdGEtc291cmNlLWxpbmU9IjgiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMTY2LjYsMTc3LjEwNyBDMTUyLjMsMTk5LjM1NyAxMzQuMzYzLDIyNy4yNyAxMjAuMDczLDI0OS41MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9InJlZC10by1ncmVlbiIvPjxwb2x5Z29uIHBvaW50cz0iMTE3LjM3LDI1My43MTcsMTI1LjYsMjQ4LjMwNywxMjAuMDczLDI0OS41MSwxMTguODcsMjQzLjk4MywxMTcuMzcsMjUzLjcxNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIxNDcuOTEiIHk9IjIxOS45NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjI2Ij7lrp/oo4U8L3RleHQ+PC9nPjwhLS1saW5rIGdyZWVuIHRvIHJlZmFjdG9yLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDIiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGlkPSJsbms3IiBkYXRhLXNvdXJjZS1saW5lPSI5IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTExMC4wOSwzMDYuOTU3IEMxMTUuNjgsMzIxLjIzNyAxMjMuNTgsMzM4Ljk3NyAxMzMsMzUzLjQ4NyBDMTM5Ljc3LDM2My45MDcgMTQ1LjA4OSwzNzAuNjIyIDE1My4zNDksMzc5LjUyMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9ImdyZWVuLXRvLXJlZmFjdG9yIi8+PHBvbHlnb24gcG9pbnRzPSIxNTYuNzUsMzgzLjE4NywxNTMuNTYsMzczLjg2OSwxNTMuMzQ5LDM3OS41MjIsMTQ3LjY5NiwzNzkuMzExLDE1Ni43NSwzODMuMTg3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjEzNCIgeT0iMzQ5LjU1NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTA0Ij7jg6rjg5XjgqHjgq/jgr/jg6rjg7PjgrA8L3RleHQ+PC9nPjwhLS1saW5rIHJlZmFjdG9yIHRvIHJlZC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAzIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAxIiBpZD0ibG5rOCIgZGF0YS1zb3VyY2UtbGluZT0iMTAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMjIwLjQ1LDM4My4wNTcgQzIyOS41NCwzNzQuNzc3IDIzOC4wNSwzNjQuNzY3IDI0MywzNTMuNDg3IEMyNjkuNzEsMjkyLjUyNyAyMzAuOTEyLDIyMC4zNTUgMjA0LjYzMiwxODEuMzE1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0icmVmYWN0b3ItdG8tcmVkIi8+PHBvbHlnb24gcG9pbnRzPSIyMDEuODQsMTc3LjE2NywyMDMuNTQ4LDE4Ni44NjcsMjA0LjYzMiwxODEuMzE1LDIxMC4xODQsMTgyLjM5OSwyMDEuODQsMTc3LjE2NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIyNTIuNTMiIHk9IjI4NC43NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjY1Ij7mrKHjga7jg4bjgrnjg4g8L3RleHQ+PC9nPjw/cGxhbnR1bWwtc3JjIEF5YWlvS2JMMjc1blVUb3F6TjdKYWlURHdueXRoLVJZQVl2OUI0YkxLMGZBSkw1SUkybk1BNGZES1IxSVVCZmF1eEVmcW55dHBkcFNyRnN1a1VybnF5eDdwSHNGY29PemN4dFpTTUNfSjh6eEtNZmc3YlhORWVXNXI4VWl6Y04zQkEwMXAtT3FGRHRHX3RCY1hDVUR3dndrY196WVNJbDJuaEo0djlCeThnWXI0MHg4WkFSRFp2bHRGNnhrMURhdFBVVkpRSXJTTkQ1UWlHZ3drZE9XcnQ2MU4wWFltLW80Y1doWEdYR1hwNmZVelJYdndrRWNYSTNWRGtxN1NwU19SamgwMUxTM0RITWV6amNRWEswdG1kcTAwMDAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
 <ol>
 <li><strong>Red（失敗）</strong>: まず、欲しい機能のテストを書きます。この時点ではテーブルも実装もないため、テストは失敗します。</li>
 <li><strong>Green（成功）</strong>: テストを通すための最小限の実装（テーブル定義、リポジトリなど）を行います。</li>
@@ -4932,7 +4932,7 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <span class="nd">@Mapper</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">商品マスタMapper</span><span class="w"> </span><span class="p">{</span>
 
-<span class="w">    </span><span class="nd">@Insert</span><span class="p">(</span><span class="s">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="nd">@Insert</span><span class="p">(</span><span class="s">"""</span>
 <span class="s">        INSERT INTO 商品マスタ (</span>
 <span class="s">            商品コード, 商品正式名, 商品名, 商品名カナ, 商品区分,</span>
 <span class="s">            製品型番, 販売単価, 仕入単価, 税区分, 商品分類コード,</span>
@@ -4944,14 +4944,14 @@ npx<span class="w"> </span>husky<span class="w"> </span>init
 <span class="s">            #{雑区分}, #{在庫管理対象区分}, #{在庫引当区分}, #{仕入先コード},</span>
 <span class="s">            #{作成者名}, #{更新者名}</span>
 <span class="s">        )</span>
-<span class="s">        &quot;&quot;&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="nd">@Options</span><span class="p">(</span><span class="n">useGeneratedKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">keyProperty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;id&quot;</span><span class="p">)</span>
+<span class="s">        """</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Options</span><span class="p">(</span><span class="n">useGeneratedKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">keyProperty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"id"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">商品マスタ</span><span class="w"> </span><span class="n">product</span><span class="p">);</span>
 
-<span class="w">    </span><span class="nd">@Select</span><span class="p">(</span><span class="s">&quot;SELECT * FROM 商品マスタ WHERE 商品コード = #{商品コード}&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Select</span><span class="p">(</span><span class="s">"SELECT * FROM 商品マスタ WHERE 商品コード = #{商品コード}"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">商品マスタ</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findBy商品コード</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">商品コード</span><span class="p">);</span>
 
-<span class="w">    </span><span class="nd">@Delete</span><span class="p">(</span><span class="s">&quot;TRUNCATE TABLE 商品マスタ CASCADE&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Delete</span><span class="p">(</span><span class="s">"TRUNCATE TABLE 商品マスタ CASCADE"</span><span class="p">)</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">deleteAll</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -5044,10 +5044,10 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
       

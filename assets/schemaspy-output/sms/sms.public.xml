@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<database name="sms" schema="public" type="PostgreSQL - 16.11">
+<database name="sms" schema="public" type="PostgreSQL - 16.16">
    <sequences>
       <sequence increment="1" name="仕入データ_ID_seq" startValue="1"/>
       <sequence increment="1" name="仕入明細データ_ID_seq" startValue="1"/>
